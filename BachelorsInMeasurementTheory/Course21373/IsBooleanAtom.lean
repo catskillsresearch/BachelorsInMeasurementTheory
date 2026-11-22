@@ -14,4 +14,6 @@ class IsBooleanAtom {B : Type*} [BooleanAlgebra B] (a : B) : Prop where
   ne_bot : a ≠ ⊥
   le_bot_or_self : ∀ x, x ≤ a → x = ⊥ ∨ x = a
 
+#check IsBooleanAtom
+
 end Course21373

@@ -18,25 +18,39 @@ namespace Course21241
 /-- Standard Euclidean inner product on V. -/
 def dot (u v : V) : ℝ := u ⬝ᵥ v
 
+#check dot
+
 lemma dot_comm (u v : V) : dot u v = dot v u :=
   dotProduct_comm u v
 
+#check dot_comm
+
 lemma dot_e (u : V) (i : Fin 3) : dot u (e i) = u i := by
   simp [dot, e, dotProduct_single]
+
+#check dot_e
 
 /-- Riesz map from V to V*. -/
 def toDual (u : V) : V →ₗ[ℝ] ℝ :=
   (dotProductEquiv ℝ (Fin 3)) u
 
+#check toDual
+
 /-- Inverse Riesz map from V* to V. -/
 def toVec (φ : V →ₗ[ℝ] ℝ) : V :=
   (dotProductEquiv ℝ (Fin 3)).symm φ
 
+#check toVec
+
 theorem toDual_toVec (φ : V →ₗ[ℝ] ℝ) : toDual (toVec φ) = φ :=
   (dotProductEquiv ℝ (Fin 3)).apply_symm_apply φ
 
+#check toDual_toVec
+
 theorem toVec_toDual (u : V) : toVec (toDual u) = u :=
   (dotProductEquiv ℝ (Fin 3)).symm_apply_apply u
+
+#check toVec_toDual
 
 /-- Characterization of functionals nonnegative on C. -/
 theorem nonneg_on_C_iff (u : V) :
@@ -52,6 +66,8 @@ theorem nonneg_on_C_iff (u : V) :
     dsimp [dot]
     exact Finset.sum_nonneg fun i _ => mul_nonneg (hu i) (hc i)
 
+#check nonneg_on_C_iff
+
 /-- Existence of a separating vector under the inner product for any v ∉ C. -/
 theorem exists_separating_vector (v : V) (hv : v ∉ C) :
     ∃ u : V, (∀ c ∈ C, 0 ≤ dot u c) ∧ dot u v < 0 := by
@@ -66,5 +82,7 @@ theorem exists_separating_vector (v : V) (hv : v ∉ C) :
     split_ifs <;> linarith
   · rw [dot_comm, dot_e]
     exact hi
+
+#check exists_separating_vector
 
 end Course21241

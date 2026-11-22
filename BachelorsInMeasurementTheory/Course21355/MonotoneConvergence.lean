@@ -19,11 +19,15 @@ theorem monotone_convergence_nondec {a : ℕ → ℝ} (hmono : Monotone a)
     Tendsto a atTop (𝓝 (sSup (Set.range a))) :=
   tendsto_atTop_isLUB hmono (isLUB_csSup (Set.range_nonempty a) hbdd)
 
+#check monotone_convergence_nondec
+
 /-- A nonincreasing sequence bounded below converges to the infimum of its range. -/
 theorem monotone_convergence_noninc {a : ℕ → ℝ} (hanti : Antitone a)
     (hbdd : BddBelow (Set.range a)) :
     Tendsto a atTop (𝓝 (sInf (Set.range a))) :=
   tendsto_atTop_isGLB hanti (isGLB_csInf (Set.range_nonempty a) hbdd)
+
+#check monotone_convergence_noninc
 
 end
 

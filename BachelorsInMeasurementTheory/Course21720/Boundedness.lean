@@ -13,6 +13,8 @@ variable {X : Type*} [TopologicalSpace X] [CompactSpace X]
 class IsPositiveLinearMap {X : Type*} [TopologicalSpace X] (Λ : C(X, ℝ) →ₗ[ℝ] ℝ) : Prop where
   pos : ∀ f : C(X, ℝ), (∀ x : X, 0 ≤ f x) → 0 ≤ Λ f
 
+#check IsPositiveLinearMap
+
 /-- Part (a): A positive linear functional on `C(X, ℝ)` for compact `X`
     is bounded by `Λ 1 * ‖f‖`. -/
 theorem positive_linear_map_bounded (Λ : C(X, ℝ) →ₗ[ℝ] ℝ) (hpos : IsPositiveLinearMap Λ)
@@ -39,5 +41,7 @@ theorem positive_linear_map_bounded (Λ : C(X, ℝ) →ₗ[ℝ] ℝ) (hpos : IsP
     linarith
   · rw [mul_comm]
     linarith
+
+#check positive_linear_map_bounded
 
 end Course21720

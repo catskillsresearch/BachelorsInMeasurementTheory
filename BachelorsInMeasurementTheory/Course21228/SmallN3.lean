@@ -21,6 +21,10 @@ theorem validPairs_card_three [DecidableEq α] (x y : Fin 3 → α)
   rw [validPairs_card_of_perm x y hinj τ hy]
   rfl
 
+#check validPairs_card_three
+
 theorem perm_fin_three_card : Fintype.card (Perm (Fin 3)) = 6 := by decide
+
+#check perm_fin_three_card
 
 end Course21228

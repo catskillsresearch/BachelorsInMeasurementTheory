@@ -19,6 +19,8 @@ variable {G : Type*} [SMul G B]
 def fixedPoints (G : Type*) (B : Type*) [SMul G B] : Set B :=
   {x : B | ∀ g : G, g • x = x}
 
+#check fixedPoints
+
 /-- An action of G on B by Boolean algebra automorphisms. -/
 class BooleanAction (G : Type*) (B : Type*) [BooleanAlgebra B] [SMul G B] : Prop where
   smul_sup : ∀ (g : G) (x y : B), g • (x ⊔ y) = (g • x) ⊔ (g • y)
@@ -27,11 +29,17 @@ class BooleanAction (G : Type*) (B : Type*) [BooleanAlgebra B] [SMul G B] : Prop
   smul_bot : ∀ (g : G), g • (⊥ : B) = ⊥
   smul_top : ∀ (g : G), g • (⊤ : B) = ⊤
 
+#check BooleanAction
+
 theorem fixed_bot [BooleanAction G B] : (⊥ : B) ∈ fixedPoints G B := fun g =>
   BooleanAction.smul_bot g
 
+#check fixed_bot
+
 theorem fixed_top [BooleanAction G B] : (⊤ : B) ∈ fixedPoints G B := fun g =>
   BooleanAction.smul_top g
+
+#check fixed_top
 
 theorem fixed_sup [BooleanAction G B] {x y : B}
     (hx : x ∈ fixedPoints G B) (hy : y ∈ fixedPoints G B) :
@@ -39,11 +47,15 @@ theorem fixed_sup [BooleanAction G B] {x y : B}
   intro g
   rw [BooleanAction.smul_sup, hx g, hy g]
 
+#check fixed_sup
+
 theorem fixed_inf [BooleanAction G B] {x y : B}
     (hx : x ∈ fixedPoints G B) (hy : y ∈ fixedPoints G B) :
     x ⊓ y ∈ fixedPoints G B := by
   intro g
   rw [BooleanAction.smul_inf, hx g, hy g]
+
+#check fixed_inf
 
 theorem fixed_compl [BooleanAction G B] {x : B}
     (hx : x ∈ fixedPoints G B) :
@@ -51,11 +63,15 @@ theorem fixed_compl [BooleanAction G B] {x : B}
   intro g
   rw [BooleanAction.smul_compl, hx g]
 
+#check fixed_compl
+
 /-- An atom of the fixed-point subalgebra. -/
 class IsFixedAtom (G : Type*) (B : Type*) [BooleanAlgebra B] [SMul G B] (b : B) : Prop where
   mem_fixed : b ∈ fixedPoints G B
   ne_bot : b ≠ ⊥
   le_bot_or_self : ∀ x ∈ fixedPoints G B, x ≤ b → x = ⊥ ∨ x = b
+
+#check IsFixedAtom
 
 /-- Distribution of meet over a finite join. -/
 theorem inf_finset_sup (x : B) (s : Finset B) :
@@ -67,6 +83,8 @@ theorem inf_finset_sup (x : B) (s : Finset B) :
     dsimp only [id]
     rw [inf_sup_left, ih, Finset.sup_insert]
 
+#check inf_finset_sup
+
 theorem sup_congr_bot {s : Finset B} {f : B → B} (h : ∀ a ∈ s, f a = ⊥) :
     s.sup f = ⊥ := by
   induction s using Finset.induction_on with
@@ -76,6 +94,8 @@ theorem sup_congr_bot {s : Finset B} {f : B → B} (h : ∀ a ∈ s, f a = ⊥) 
     have hb : f b = ⊥ := h b (Finset.mem_insert_self b s)
     have hs : ∀ a ∈ s, f a = ⊥ := fun a ha => h a (Finset.mem_insert_of_mem ha)
     rw [hb, ih hs, bot_sup_eq]
+
+#check sup_congr_bot
 
 /-- The join over an orbit of atoms is an atom of the fixed-point subalgebra. -/
 theorem orbit_sup_isFixedAtom {O : Finset B}
@@ -108,5 +128,7 @@ theorem orbit_sup_isFixedAtom {O : Finset B}
       intro a ha
       rw [inf_comm]
       exact hnone a ha
+
+#check orbit_sup_isFixedAtom
 
 end Course21373

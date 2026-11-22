@@ -36,6 +36,8 @@ theorem strong_duality_of_equal_value {m n : ℕ}
     have := weak_duality A b c x y' hx_nonneg hy' h_primal_feas hfeas'
     linarith
 
+#check strong_duality_of_equal_value
+
 end LPDuality
 
 end Course21292

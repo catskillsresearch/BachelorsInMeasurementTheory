@@ -19,13 +19,19 @@ lemma rat_div_eq_of_mul_eq {a b c d : ℚ} (hb : b ≠ 0) (hd : d ≠ 0) (h : a 
   rw [div_eq_div_iff hb hd]
   linarith
 
+#check rat_div_eq_of_mul_eq
+
 lemma rat_mul_eq_of_div_eq {a b c d : ℚ} (hb : b ≠ 0) (hd : d ≠ 0) (h : a / b = c / d) :
     a * d = b * c := by
   have := (div_eq_div_iff hb hd).mp h
   linarith
 
+#check rat_mul_eq_of_div_eq
+
 /-- The explicit map from a pair (a, b) to Q. -/
 def toRat (p : NonzeroDenomInt) : ℚ := (p.num : ℚ) / (p.den : ℚ)
+
+#check toRat
 
 /-- The map respects the equivalence relation (well-defined). -/
 lemma toRat_wellDefined (x y : NonzeroDenomInt) (h : Rel x y) : toRat x = toRat y := by
@@ -41,9 +47,13 @@ lemma toRat_wellDefined (x y : NonzeroDenomInt) (h : Rel x y) : toRat x = toRat 
     exact_mod_cast h_int
   exact rat_div_eq_of_mul_eq hx hy h_cast
 
+#check toRat_wellDefined
+
 /-- The induced map on the quotient set. -/
 def toRatQuot : Quotient nonzeroDenomIntSetoid → ℚ :=
   Quotient.lift toRat toRat_wellDefined
+
+#check toRatQuot
 
 /-- (b) Part 1: Injectivity -/
 theorem toRatQuot_injective : Function.Injective toRatQuot := by
@@ -63,6 +73,8 @@ theorem toRatQuot_injective : Function.Injective toRatQuot := by
   apply Quotient.sound
   exact h_int
 
+#check toRatQuot_injective
+
 /-- (b) Part 2: Surjectivity -/
 theorem toRatQuot_surjective : Function.Surjective toRatQuot := by
   intro q
@@ -77,12 +89,18 @@ theorem toRatQuot_surjective : Function.Surjective toRatQuot := by
   rw [this]
   exact Rat.num_div_den q
 
+#check toRatQuot_surjective
+
 /-- (b) Part 3: Bijectivity -/
 theorem toRatQuot_bijective : Function.Bijective toRatQuot :=
   ⟨toRatQuot_injective, toRatQuot_surjective⟩
 
+#check toRatQuot_bijective
+
 /-- The induced quotient set is in bijection with Q. -/
 noncomputable def quotientEquivRat : Quotient nonzeroDenomIntSetoid ≃ ℚ :=
   Equiv.ofBijective toRatQuot toRatQuot_bijective
+
+#check quotientEquivRat
 
 end Course21127

@@ -27,6 +27,8 @@ theorem isAtom_inf_eq_bot {a b : B} (ha : IsBooleanAtom a) (hb : IsBooleanAtom b
     | inl hbot => exact (ha.ne_bot hbot).elim
     | inr heq => exact (hne heq).elim
 
+#check isAtom_inf_eq_bot
+
 /-- An atom is below a join of two elements iff it is below at least one. -/
 theorem isAtom_le_sup_iff {a b c : B} (ha : IsBooleanAtom a) :
     a ≤ b ⊔ c ↔ a ≤ b ∨ a ≤ c := by
@@ -52,6 +54,8 @@ theorem isAtom_le_sup_iff {a b c : B} (ha : IsBooleanAtom a) :
     · exact le_trans h le_sup_left
     · exact le_trans h le_sup_right
 
+#check isAtom_le_sup_iff
+
 /-- An atom is below a finite join iff it is below some member. -/
 theorem isAtom_le_finset_sup {a : B} (ha : IsBooleanAtom a) (s : Finset B) :
     a ≤ s.sup id ↔ ∃ b ∈ s, a ≤ b := by
@@ -76,6 +80,8 @@ theorem isAtom_le_finset_sup {a : B} (ha : IsBooleanAtom a) (s : Finset B) :
       · exact Or.inl hac
       · exact Or.inr ⟨c, hc, hac⟩
 
+#check isAtom_le_finset_sup
+
 /-- If `s` consists of atoms, an atom `a ≤ s.sup id` iff `a ∈ s`. -/
 theorem isAtom_le_finset_sup_of_atoms {a : B} (ha : IsBooleanAtom a) {s : Finset B}
     (hs : ∀ b ∈ s, IsBooleanAtom b) :
@@ -91,6 +97,8 @@ theorem isAtom_le_finset_sup_of_atoms {a : B} (ha : IsBooleanAtom a) {s : Finset
       exact hb
   · intro ha_mem
     exact ⟨a, ha_mem, le_rfl⟩
+
+#check isAtom_le_finset_sup_of_atoms
 
 /-- Uniqueness of representation: two subsets of atoms with equal join must be equal. -/
 theorem finset_sup_inj_of_atoms {s t : Finset B}
@@ -108,5 +116,7 @@ theorem finset_sup_inj_of_atoms {s t : Finset B}
     have hle : a ≤ t.sup id := (isAtom_le_finset_sup_of_atoms ha_atom ht).mpr ha
     rw [← h_eq] at hle
     exact (isAtom_le_finset_sup_of_atoms ha_atom hs).mp hle
+
+#check finset_sup_inj_of_atoms
 
 end Course21373

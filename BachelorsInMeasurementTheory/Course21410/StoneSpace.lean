@@ -18,23 +18,33 @@ structure IsUltrafilter {B : Type*} [BooleanAlgebra B] (U : Set B) : Prop where
   upward : ∀ {a b}, a ∈ U → a ≤ b → b ∈ U
   mem_or : ∀ a, a ∈ U ∨ aᶜ ∈ U
 
+#check IsUltrafilter
+
 /-- Points of the Stone space. -/
 def Stone (B : Type*) [BooleanAlgebra B] :=
   { U : Set B // IsUltrafilter U }
 
+#check Stone
+
 /-- Basic clopen \(\widehat{a} = \{U \mid a \in U\}\). -/
 def stoneClopen {B : Type*} [BooleanAlgebra B] (a : B) : Set (Stone B) :=
   {U | a ∈ U.1}
+
+#check stoneClopen
 
 theorem stoneClopen_top {B : Type*} [BooleanAlgebra B] :
     stoneClopen (⊤ : B) = Set.univ := by
   ext U
   simp [stoneClopen, U.2.mem_top]
 
+#check stoneClopen_top
+
 theorem stoneClopen_bot {B : Type*} [BooleanAlgebra B] :
     stoneClopen (⊥ : B) = ∅ := by
   ext U
   simp [stoneClopen, U.2.not_mem_bot]
+
+#check stoneClopen_bot
 
 theorem stoneClopen_inf {B : Type*} [BooleanAlgebra B] (a b : B) :
     stoneClopen (a ⊓ b) = stoneClopen a ∩ stoneClopen b := by
@@ -44,6 +54,8 @@ theorem stoneClopen_inf {B : Type*} [BooleanAlgebra B] (a b : B) :
     exact ⟨U.2.upward h inf_le_left, U.2.upward h inf_le_right⟩
   · intro ⟨ha, hb⟩
     exact U.2.mem_inf ha hb
+
+#check stoneClopen_inf
 
 theorem stoneClopen_compl {B : Type*} [BooleanAlgebra B] (a : B) :
     stoneClopen aᶜ = (stoneClopen a)ᶜ := by
@@ -57,5 +69,7 @@ theorem stoneClopen_compl {B : Type*} [BooleanAlgebra B] (a : B) :
     rcases U.2.mem_or a with ha | hc
     · exact (h ha).elim
     · exact hc
+
+#check stoneClopen_compl
 
 end Course21410

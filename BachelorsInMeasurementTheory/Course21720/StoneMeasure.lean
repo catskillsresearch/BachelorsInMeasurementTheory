@@ -16,6 +16,8 @@ structure FinitelyAdditiveMeasure (B : Type*) [BooleanAlgebra B] where
   bot_zero' : toFun ⊥ = 0
   add_disjoint' : ∀ a b, Disjoint a b → toFun (a ⊔ b) = toFun a + toFun b
 
+#check FinitelyAdditiveMeasure
+
 /-- Given an assignment of continuous indicator functions `χ : B → C(X, ℝ)` preserving
     disjoint sums and the empty set, any positive linear functional induces a finitely
     additive measure on `B`. -/
@@ -32,5 +34,7 @@ def measureOfStoneRepresentation {B : Type*} [BooleanAlgebra B]
     rw [h_bot, map_zero]
   add_disjoint' a b h := by
     rw [h_disj a b h, map_add]
+
+#check measureOfStoneRepresentation
 
 end Course21720

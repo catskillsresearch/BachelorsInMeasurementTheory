@@ -26,10 +26,14 @@ theorem bolzano_weierstrass (x : ℕ → ℝ) (h_bdd : ∃ M : ℝ, ∀ n, |x n|
   rcases isCompact_Icc.tendsto_subseq' h_freq with ⟨l, _, φ, hφ_mono, hφ_lim⟩
   exact ⟨φ, l, hφ_mono, hφ_lim⟩
 
+#check bolzano_weierstrass
+
 /-- A peak point of a bounded sequence is an upper bound for the tail. -/
 theorem peak_tail_le_of_bounded (x : ℕ → ℝ) {m : ℕ} (hm : IsPeakPoint x m)
     {k : ℕ} (hk : m < k) : x k ≤ x m :=
   peak_bounds_tail x hm hk
+
+#check peak_tail_le_of_bounded
 
 end
 

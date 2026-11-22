@@ -28,6 +28,8 @@ theorem altSeq_no_limit : ¬ ∃ (L : ℝ), Tendsto altSeq atTop (𝓝 L) := by
   have h_lt : |1 - L| + |-1 - L| < 2 := by linarith
   linarith
 
+#check altSeq_no_limit
+
 end
 
 end Course21355

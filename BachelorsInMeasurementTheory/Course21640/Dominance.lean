@@ -21,6 +21,8 @@ theorem dominance_of_positive
     rw [map_sub, map_smul, h_one, smul_eq_mul]
   linarith
 
+#check dominance_of_positive
+
 end
 
 end Course21640

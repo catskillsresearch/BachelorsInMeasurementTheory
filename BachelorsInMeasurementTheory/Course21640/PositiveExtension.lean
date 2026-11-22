@@ -20,6 +20,8 @@ theorem positive_extension
     0 ≤ φ f :=
   positive_of_dominated_by_norm φ one C hC h_one h_dom f hf_norm
 
+#check positive_extension
+
 end
 
 end Course21640

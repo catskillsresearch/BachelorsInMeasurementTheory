@@ -23,27 +23,39 @@ def lambda_linear : (ℝ × ℝ) →ₗ[ℝ] ℝ where
     dsimp
     ring
 
+#check lambda_linear
+
 /-- Value of Λ on the constant function 1 = (1, 1). -/
 theorem concrete_lambda_one : lambda_linear (1, 1) = 5 := by
   dsimp [lambda_linear]
   norm_num
+
+#check concrete_lambda_one
 
 /-- Values on the 4 elements of the Boolean algebra P({0, 1}). -/
 theorem concrete_measure_bot : lambda_linear (0, 0) = 0 := by
   dsimp [lambda_linear]
   norm_num
 
+#check concrete_measure_bot
+
 theorem concrete_measure_singleton_0 : lambda_linear (1, 0) = 3 := by
   dsimp [lambda_linear]
   norm_num
+
+#check concrete_measure_singleton_0
 
 theorem concrete_measure_singleton_1 : lambda_linear (0, 1) = 2 := by
   dsimp [lambda_linear]
   norm_num
 
+#check concrete_measure_singleton_1
+
 theorem concrete_measure_top : lambda_linear (1, 1) = 5 := by
   dsimp [lambda_linear]
   norm_num
+
+#check concrete_measure_top
 
 /-- Verification of finite additivity for disjoint singletons:
     μ({0} ∪ {1}) = μ({0}) + μ({1}) = 3 + 2 = 5. -/
@@ -51,5 +63,7 @@ theorem concrete_additivity :
     lambda_linear (1 + 0, 0 + 1) = lambda_linear (1, 0) + lambda_linear (0, 1) := by
   dsimp [lambda_linear]
   norm_num
+
+#check concrete_additivity
 
 end Course21720

@@ -26,6 +26,8 @@ theorem positive_of_dominated_by_norm
     mul_le_mul_of_nonneg_left hf_norm hC
   linarith
 
+#check positive_of_dominated_by_norm
+
 end
 
 end Course21640

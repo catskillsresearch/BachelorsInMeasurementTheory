@@ -20,9 +20,13 @@ namespace LPDuality
 def ScottPrimalFeasible {m n : ℕ} (V : Fin m → Fin n → ℚ) (y : Fin n → ℚ) : Prop :=
   ∀ i, (1 : ℚ) ≤ matMulVec V y i
 
+#check ScottPrimalFeasible
+
 /-- Nonnegative weights, not all zero, with \(V^\top\lambda = 0\). -/
 def ScottDualWitness {m n : ℕ} (V : Fin m → Fin n → ℚ) (lam : Fin m → ℚ) : Prop :=
   NonNeg lam ∧ (∃ i, 0 < lam i) ∧ matTransposeMulVec V lam = 0
+
+#check ScottDualWitness
 
 /-- If a separator exists, no nontrivial nonnegative dependence can. -/
 theorem scott11_no_witness_of_feasible {m n : ℕ} (V : Fin m → Fin n → ℚ)
@@ -46,6 +50,8 @@ theorem scott11_no_witness_of_feasible {m n : ℕ} (V : Fin m → Fin n → ℚ)
   have : ∑ j : Fin m, lam j = 0 := le_antisymm h_sum hrest
   exact (Finset.sum_eq_zero_iff_of_nonneg fun j _ => hlam.nonneg j).mp this i (Finset.mem_univ _)
 
+#check scott11_no_witness_of_feasible
+
 /-- A dual witness rules out a separator. -/
 theorem scott11_infeasible_of_witness {m n : ℕ} (V : Fin m → Fin n → ℚ)
     (lam : Fin m → ℚ) (hlam : ScottDualWitness V lam) :
@@ -54,6 +60,8 @@ theorem scott11_infeasible_of_witness {m n : ℕ} (V : Fin m → Fin n → ℚ)
   rcases hlam with ⟨hnonneg, ⟨i, hi⟩, hdep⟩
   have h0 := scott11_no_witness_of_feasible V y hy lam hnonneg hdep i
   linarith
+
+#check scott11_infeasible_of_witness
 
 end LPDuality
 

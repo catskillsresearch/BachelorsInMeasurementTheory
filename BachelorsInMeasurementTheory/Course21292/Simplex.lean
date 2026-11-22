@@ -19,18 +19,26 @@ namespace LPDuality
 def x_star : Fin 3 → ℚ
   | 0 => 1 | 1 => 1 | 2 => 1
 
+#check x_star
+
 def y_star : Fin 3 → ℚ
   | 0 => 1/3 | 1 => 1/3 | 2 => 2
+
+#check y_star
 
 theorem primal_cost_eval : dot c_inst x_star = 4 := by
   dsimp [dot, c_inst, x_star]
   rw [Fin.sum_univ_three]
   norm_num
 
+#check primal_cost_eval
+
 theorem dual_cost_eval : dot b_inst y_star = 4 := by
   dsimp [dot, b_inst, y_star]
   rw [Fin.sum_univ_three]
   norm_num
+
+#check dual_cost_eval
 
 theorem x_star_feasible :
     NonNeg x_star ∧ (∀ i, b_inst i ≤ matMulVec A_inst x_star i) := by
@@ -45,6 +53,8 @@ theorem x_star_feasible :
       norm_num
     }
 
+#check x_star_feasible
+
 theorem y_star_feasible : DualFeasible y_star := by
   constructor
   · refine ⟨?_⟩
@@ -57,9 +67,13 @@ theorem y_star_feasible : DualFeasible y_star := by
       norm_num
     }
 
+#check y_star_feasible
+
 theorem strong_duality_certificate :
     dot c_inst x_star = dot b_inst y_star := by
   rw [primal_cost_eval, dual_cost_eval]
+
+#check strong_duality_certificate
 
 end LPDuality
 

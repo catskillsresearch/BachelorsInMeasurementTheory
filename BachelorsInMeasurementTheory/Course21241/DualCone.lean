@@ -21,11 +21,15 @@ namespace Course21241
 def dualCone (C : Set V) : Set (V →ₗ[ℝ] ℝ) :=
   {φ | ∀ c ∈ C, 0 ≤ φ c}
 
+#check dualCone
+
 theorem dualCone_smul_mem {φ : V →ₗ[ℝ] ℝ} (hφ : φ ∈ dualCone C) {a : ℝ} (ha : 0 ≤ a) :
     a • φ ∈ dualCone C := by
   intro c hc_mem
   simp only [LinearMap.smul_apply, smul_eq_mul]
   exact mul_nonneg ha (hφ c hc_mem)
+
+#check dualCone_smul_mem
 
 theorem dualCone_add_mem {φ ψ : V →ₗ[ℝ] ℝ} (hφ : φ ∈ dualCone C) (hψ : ψ ∈ dualCone C) :
     φ + ψ ∈ dualCone C := by
@@ -33,12 +37,16 @@ theorem dualCone_add_mem {φ ψ : V →ₗ[ℝ] ℝ} (hφ : φ ∈ dualCone C) (
   simp only [LinearMap.add_apply]
   exact add_nonneg (hφ c hc_mem) (hψ c hc_mem)
 
+#check dualCone_add_mem
+
 theorem dualCone_conic_combination {φ ψ : V →ₗ[ℝ] ℝ} (hφ : φ ∈ dualCone C) (hψ : ψ ∈ dualCone C)
     {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     a • φ + b • ψ ∈ dualCone C := by
   intro c hc_mem
   simp only [LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul]
   exact add_nonneg (mul_nonneg ha (hφ c hc_mem)) (mul_nonneg hb (hψ c hc_mem))
+
+#check dualCone_conic_combination
 
 theorem mem_dualCone_iff (φ : V →ₗ[ℝ] ℝ) :
     φ ∈ dualCone C ↔ ∀ i : Fin 3, 0 ≤ φ (e i) := by
@@ -58,9 +66,13 @@ theorem mem_dualCone_iff (φ : V →ₗ[ℝ] ℝ) :
     intro i _
     exact mul_nonneg (hc i) (hφ i)
 
+#check mem_dualCone_iff
+
 /-- Dual cone represented as non-negative linear combinations of {e_star i} -/
 def dualCone_representation : Set (V →ₗ[ℝ] ℝ) :=
   {φ | ∃ a : Fin 3 → ℝ, (∀ i, 0 ≤ a i) ∧ φ = ∑ i : Fin 3, a i • e_star i}
+
+#check dualCone_representation
 
 theorem dualCone_eq_representation :
     dualCone C = dualCone_representation := by
@@ -80,5 +92,7 @@ theorem dualCone_eq_representation :
       fin_cases i <;> simp [e_star_apply_e]
     rw [h_sum]
     exact ha i
+
+#check dualCone_eq_representation
 
 end Course21241

@@ -66,9 +66,13 @@ theorem NoCancellation.of_separable [DecidableEq V] {P : ScottPair ℝ V}
       linarith
     linarith
 
+#check NoCancellation.of_separable
+
 /-- Witness form: a separating functional yields non-cancellation. -/
 theorem SeparatingFunctional.noCancellation [DecidableEq V]
     (P : SeparatingFunctional ℝ V) : NoCancellation P.toScottPair :=
   NoCancellation.of_separable
+
+#check SeparatingFunctional.noCancellation
 
 end Course21321

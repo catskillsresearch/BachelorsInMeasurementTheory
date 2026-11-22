@@ -14,8 +14,12 @@ noncomputable section
 /-- Tail supremum $y_k = \sup_{n\ge k} x_n$. -/
 def tailSup (x : ℕ → ℝ) (k : ℕ) : ℝ := ⨆ n : ℕ, x (n + k)
 
+#check tailSup
+
 /-- Tail infimum $z_k = \inf_{n\ge k} x_n$. -/
 def tailInf (x : ℕ → ℝ) (k : ℕ) : ℝ := ⨅ n : ℕ, x (n + k)
+
+#check tailInf
 
 theorem tailSup_antitone (x : ℕ → ℝ) (M : ℝ) (hM : ∀ n, x n ≤ M) :
     Antitone (tailSup x) := by
@@ -28,6 +32,8 @@ theorem tailSup_antitone (x : ℕ → ℝ) (M : ℝ) (hM : ∀ n, x n ≤ M) :
     ⟨M, fun r ⟨i, hi⟩ => hi ▸ hM (i + j)⟩
   exact le_ciSup h_bdd (n + (k - j))
 
+#check tailSup_antitone
+
 theorem tailInf_monotone (x : ℕ → ℝ) (m : ℝ) (hm : ∀ n, m ≤ x n) :
     Monotone (tailInf x) := by
   intro j k hjk
@@ -38,6 +44,8 @@ theorem tailInf_monotone (x : ℕ → ℝ) (m : ℝ) (hm : ∀ n, m ≤ x n) :
   have h_bdd : BddBelow (Set.range (fun i : ℕ => x (i + j))) :=
     ⟨m, fun r ⟨i, hi⟩ => hi ▸ hm (i + j)⟩
   exact ciInf_le h_bdd (n + (k - j))
+
+#check tailInf_monotone
 
 end
 

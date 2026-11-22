@@ -41,6 +41,8 @@ lemma sUnion_chain_isProperFilter (c : Set (Set B))
     rcases Set.mem_sUnion.mp hbot with ⟨F, hF, hbotF⟩
     exact (hc_sub F hF).not_bot hbotF
 
+#check sUnion_chain_isProperFilter
+
 /-- (a) Ultrafilter Extension Theorem:
 Every proper filter `F₀` extends to an ultrafilter `U` using Zorn's Lemma. -/
 theorem ultrafilter_extension (F₀ : Set B) (hF₀ : IsProperFilter F₀) :
@@ -57,5 +59,7 @@ theorem ultrafilter_extension (F₀ : Set B) (hF₀ : IsProperFilter F₀) :
   intro G hGprop hUG
   have hGS : G ∈ S := ⟨hGprop, hF₀U.trans hUG⟩
   exact Set.Subset.antisymm hUG (hUmax.2 hGS hUG)
+
+#check ultrafilter_extension
 
 end Course21329

@@ -16,6 +16,8 @@ noncomputable def openContent [CompactSpace X] (Λ : C(X, ℝ) →ₗ[ℝ] ℝ) 
   sSup {Λ f | (f : C(X, ℝ)) (_ : ∀ x, 0 ≤ f x) (_ : ∀ x, x ∈ U → f x ≤ 1)
     (_ : ∀ x, x ∉ U → f x = 0)}
 
+#check openContent
+
 /-- A positive functional is monotone. This is the comparison used to
     identify \(\Lambda\) with integration against a regular Borel measure. -/
 theorem riesz_comparison (Λ : C(X, ℝ) →ₗ[ℝ] ℝ) (hpos : IsPositiveLinearMap Λ)
@@ -27,9 +29,13 @@ theorem riesz_comparison (Λ : C(X, ℝ) →ₗ[ℝ] ℝ) (hpos : IsPositiveLine
   have := hpos.pos (g - f) this
   simpa [map_sub, sub_nonneg] using this
 
+#check riesz_comparison
+
 /-- Boundedness from positivity, restated as the operator-norm half of Riesz. -/
 theorem riesz_bounded [CompactSpace X] (Λ : C(X, ℝ) →ₗ[ℝ] ℝ) (hpos : IsPositiveLinearMap Λ)
     (f : C(X, ℝ)) : |Λ f| ≤ Λ 1 * ‖f‖ :=
   positive_linear_map_bounded Λ hpos f
+
+#check riesz_bounded
 
 end Course21720

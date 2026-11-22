@@ -26,6 +26,8 @@ structure FinitelyAdditiveMeasure (α : Type*) [Fintype α] where
   prob_empty : prob ∅ = 0
   prob_disjoint : ∀ A B, Disjoint A B → prob (A ∪ B) = prob A + prob B
 
+#check FinitelyAdditiveMeasure
+
 /-- Linear evaluation functional from weight assignments. -/
 noncomputable def measureOfWeights {α : Type*} [Fintype α]
     (w : α → ℝ) (hw_nonneg : ∀ x, 0 ≤ w x) (hw_sum : ∑ x, w x = 1) :
@@ -59,5 +61,7 @@ noncomputable def measureOfWeights {α : Type*} [Fintype α]
           · exact hB h2
         split_ifs
         ring
+
+#check measureOfWeights
 
 end Course21410

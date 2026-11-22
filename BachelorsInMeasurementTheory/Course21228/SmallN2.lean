@@ -21,6 +21,10 @@ theorem validPairs_card_two [DecidableEq α] (x y : Fin 2 → α)
   rw [validPairs_card_of_perm x y hinj τ hy]
   rfl
 
+#check validPairs_card_two
+
 theorem perm_fin_two_card : Fintype.card (Perm (Fin 2)) = 2 := by decide
+
+#check perm_fin_two_card
 
 end Course21228

@@ -34,6 +34,8 @@ theorem limsup_liminf_exist (x : ℕ → ℝ) (m M : ℝ) (h : ∀ n, m ≤ x n 
   exact ⟨⟨⨅ k, tailSup x k, tendsto_atTop_ciInf (tailSup_antitone x M (fun n => (h n).2)) h_sup_bdd⟩,
          ⟨⨆ k, tailInf x k, tendsto_atTop_ciSup (tailInf_monotone x m (fun n => (h n).1)) h_inf_bdd⟩⟩
 
+#check limsup_liminf_exist
+
 end
 
 end Course21355

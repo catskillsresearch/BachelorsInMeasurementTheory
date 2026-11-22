@@ -12,7 +12,11 @@ namespace Course21127
 
 -- Example 1: (1, 2) ~ (2, 4) since 1 * 4 = 2 * 2 = 4
 def pair1 : NonzeroDenomInt := ⟨1, 2, by decide⟩
+
+#check pair1
 def pair2 : NonzeroDenomInt := ⟨2, 4, by decide⟩
+
+#check pair2
 
 example : Rel pair1 pair2 := by
   dsimp [Rel, pair1, pair2]

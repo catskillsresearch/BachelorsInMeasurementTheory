@@ -24,6 +24,8 @@ theorem apply_hahn_banach
   obtain ⟨ext⟩ := hHB p M φ0 hdom'
   exact ⟨ext.φ, ext.extends_φ0, ext.dominated⟩
 
+#check apply_hahn_banach
+
 end
 
 end Course21640

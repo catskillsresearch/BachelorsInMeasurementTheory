@@ -24,13 +24,19 @@ class IsHom {α : Type*} [Fintype α] [DecidableEq α] (f : Set α → Bool) : P
   map_union : ∀ x y, f (x ∪ y) = (f x || f y)
   map_compl : ∀ x, f (xᶜ) = (!f x)
 
+#check IsHom
+
 /-- The Stone space $X = \mathrm{Stone}(\mathcal{P}(\alpha))$. -/
 def StoneSpace (α : Type*) [Fintype α] [DecidableEq α] : Type _ :=
   { f : Set α → Bool // IsHom f }
 
+#check StoneSpace
+
 /-- The principal evaluation homomorphism associated with an atom `a : α`. -/
 noncomputable def principalHom (a : α) : Set α → Bool :=
   fun s => decide (a ∈ s)
+
+#check principalHom
 
 /-- Verification that `principalHom a` is a genuine Boolean homomorphism. -/
 theorem principalHom_isHom (a : α) : IsHom (principalHom a) := by
@@ -44,9 +50,13 @@ theorem principalHom_isHom (a : α) : IsHom (principalHom a) := by
   · intro x; dsimp [principalHom]
     by_cases hx : a ∈ x <;> simp [hx]
 
+#check principalHom_isHom
+
 /-- Embedding of atoms into the Stone space. -/
 noncomputable def atomToStone (a : α) : StoneSpace α :=
   ⟨principalHom a, principalHom_isHom a⟩
+
+#check atomToStone
 
 end FiniteStoneCollapse
 

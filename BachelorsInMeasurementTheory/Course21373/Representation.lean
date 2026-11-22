@@ -19,11 +19,15 @@ variable {B : Type*} [BooleanAlgebra B]
 noncomputable def repMap (A : Finset B) (x : B) : Finset B :=
   A.filter (fun a => a ≤ x)
 
+#check repMap
+
 theorem repMap_inf (A : Finset B) (x y : B) :
     repMap A (x ⊓ y) = repMap A x ∩ repMap A y := by
   ext a
   simp only [repMap, Finset.mem_filter, Finset.mem_inter, le_inf_iff]
   tauto
+
+#check repMap_inf
 
 theorem repMap_sup {A : Finset B} (hA : ∀ a ∈ A, IsBooleanAtom a) (x y : B) :
     repMap A (x ⊔ y) = repMap A x ∪ repMap A y := by
@@ -40,6 +44,8 @@ theorem repMap_sup {A : Finset B} (hA : ∀ a ∈ A, IsBooleanAtom a) (x y : B) 
     · exact ⟨haA, le_trans h le_sup_left⟩
     · exact ⟨haA, le_trans h le_sup_right⟩
 
+#check repMap_sup
+
 theorem repMap_bot {A : Finset B} (hA : ∀ a ∈ A, IsBooleanAtom a) :
     repMap A ⊥ = ∅ := by
   ext a
@@ -50,6 +56,8 @@ theorem repMap_bot {A : Finset B} (hA : ∀ a ∈ A, IsBooleanAtom a) :
     exact ((hA a haA).ne_bot ha_bot).elim
   · intro h
     cases h
+
+#check repMap_bot
 
 /-- `repMap` is the inverse of `Finset.sup id` on subsets of atoms. -/
 theorem repMap_sup_id {A : Finset B} (hA : ∀ a ∈ A, IsBooleanAtom a) {s : Finset B} (hs : s ⊆ A) :
@@ -66,6 +74,8 @@ theorem repMap_sup_id {A : Finset B} (hA : ∀ a ∈ A, IsBooleanAtom a) {s : Fi
     refine ⟨haA, ?_⟩
     exact (isAtom_le_finset_sup_of_atoms ha_atom (fun b hb => hA b (hs hb))).mpr ha
 
+#check repMap_sup_id
+
 /-- Natural equivalence between subsets of `{0, ..., n-1}` and characteristic functions. -/
 def finsetToCharFun (n : ℕ) : Finset (Fin n) ≃ (Fin n → Bool) where
   toFun s := fun i => decide (i ∈ s)
@@ -76,5 +86,7 @@ def finsetToCharFun (n : ℕ) : Finset (Fin n) ≃ (Fin n → Bool) where
   right_inv f := by
     ext i
     simp
+
+#check finsetToCharFun
 
 end Course21373

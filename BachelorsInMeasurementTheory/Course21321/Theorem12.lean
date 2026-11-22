@@ -23,6 +23,8 @@ class CombinatorialNoCancellation (P : ScottPair ℚ V) : Prop where
     (0 < ∑ y ∈ P.Y, m y) →
     (∑ x ∈ P.X, (n x : ℚ) • x) + (∑ y ∈ P.Y, (m y : ℚ) • y) ≠ 0
 
+#check CombinatorialNoCancellation
+
 /-- Scott's Theorem 1.2: rational separability implies combinatorial
 non-cancellation. -/
 theorem CombinatorialNoCancellation.of_separable [DecidableEq V]
@@ -69,5 +71,7 @@ theorem CombinatorialNoCancellation.of_separable [DecidableEq V]
         0 < (∑ x ∈ P.X, f ((n x : ℚ) • x)) + (∑ y ∈ P.Y, f ((m y : ℚ) • y)) := by
       linarith
     linarith
+
+#check CombinatorialNoCancellation.of_separable
 
 end Course21321

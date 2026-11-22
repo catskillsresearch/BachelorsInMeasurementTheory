@@ -23,4 +23,6 @@ theorem CombinatorialNoCancellation.of_noCancellation {P : ScottPair ℚ V}
       rwa [Nat.cast_sum] at hpos
     exact hrat.no_cancel (fun x => (n x : ℚ)) (fun y => (m y : ℚ)) hc hd hd_sum hsum
 
+#check CombinatorialNoCancellation.of_noCancellation
+
 end Course21321

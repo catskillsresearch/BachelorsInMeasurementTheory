@@ -17,6 +17,8 @@ variable {n : ℕ} {α : Type*}
 def ValidPair (x y : Fin n → α) (p : Perm (Fin n) × Perm (Fin n)) : Prop :=
   ∀ i : Fin n, x (p.1 i) = y (p.2 i)
 
+#check ValidPair
+
 instance [DecidableEq α] (x y : Fin n → α) : DecidablePred (ValidPair x y) := by
   intro p
   unfold ValidPair

@@ -22,8 +22,12 @@ theorem majorant_integral (M x : ℝ) :
     ∫ t in M..x, (1 : ℝ) / (1 + t ^ 2) = arctan x - arctan M := by
   simp [one_div, integral_inv_one_add_sq]
 
+#check majorant_integral
+
 theorem continuous_majorant : Continuous fun t : ℝ => (1 : ℝ) / (1 + t ^ 2) :=
   continuous_const.div (continuous_const.add (continuous_pow 2)) (fun _ => by positivity)
+
+#check continuous_majorant
 
 /-- Absolute value of the integrand on $[0,M]$ is at most $\arctan M$. -/
 theorem abs_integral_le_arctan (M : ℝ) (hM : 0 ≤ M) :
@@ -44,11 +48,15 @@ theorem abs_integral_le_arctan (M : ℝ) (hM : 0 ≤ M) :
     rw [majorant_integral 0 M, arctan_zero, sub_zero]
   linarith
 
+#check abs_integral_le_arctan
+
 /-- Remaining majorant mass on $[M,x]$ is at most the improper tail
 $\pi/2 - \arctan M$. -/
 theorem tail_mass_le (M x : ℝ) (_hMx : M ≤ x) :
     arctan x - arctan M ≤ Real.pi / 2 - arctan M := by
   nlinarith [arctan_lt_pi_div_two x]
+
+#check tail_mass_le
 
 /-! ### Integration-by-parts weight and density
 
@@ -59,9 +67,13 @@ $|\cos|\le 1$ together with $-u'>0$. -/
 /-- Boundary weight $u(t) = 1/(2t(1+t^2))$. -/
 noncomputable def ibpWeight (t : ℝ) : ℝ := 1 / (2 * t * (1 + t ^ 2))
 
+#check ibpWeight
+
 /-- The positive density $-u'(t) = (1+3t^2)/(2t^2(1+t^2)^2)$. -/
 noncomputable def ibpDensity (t : ℝ) : ℝ :=
   (1 + 3 * t ^ 2) / (2 * t ^ 2 * (1 + t ^ 2) ^ 2)
+
+#check ibpDensity
 
 lemma den_deriv (t : ℝ) :
     HasDerivAt (fun s : ℝ => 2 * s * (1 + s ^ 2)) (2 + 6 * t ^ 2) t := by
@@ -72,6 +84,8 @@ lemma den_deriv (t : ℝ) :
   have hprod := h1.mul h2
   have : (2 : ℝ) * (1 + t ^ 2) + 2 * t * (2 * t) = 2 + 6 * t ^ 2 := by ring
   rwa [this] at hprod
+
+#check den_deriv
 
 /-- Differentiating the weight recovers the density: $u'(t) = -$`ibpDensity`$\,t$. -/
 theorem hasDerivAt_ibpWeight (t : ℝ) (ht : 0 < t) :
@@ -85,19 +99,27 @@ theorem hasDerivAt_ibpWeight (t : ℝ) (ht : 0 < t) :
   field_simp
   ring
 
+#check hasDerivAt_ibpWeight
+
 theorem ibpDensity_nonneg (t : ℝ) (ht : 0 < t) : 0 ≤ ibpDensity t := by
   unfold ibpDensity
   positivity
 
+#check ibpDensity_nonneg
+
 theorem ibpWeight_pos (t : ℝ) (ht : 0 < t) : 0 < ibpWeight t := by
   simp [ibpWeight]
   positivity
+
+#check ibpWeight_pos
 
 /-- Twice the weight is the stated IBP contribution $1/(M(1+M^2))$. -/
 theorem two_ibpWeight (t : ℝ) (_ht : t ≠ 0) :
     2 * ibpWeight t = 1 / (t * (1 + t ^ 2)) := by
   simp [ibpWeight]
   field_simp
+
+#check two_ibpWeight
 
 theorem continuousOn_ibpDensity {M X : ℝ} (hM : 0 < M) (hMX : M ≤ X) :
     ContinuousOn ibpDensity (Set.uIcc M X) := by
@@ -109,6 +131,8 @@ theorem continuousOn_ibpDensity {M X : ℝ} (hM : 0 < M) (hMX : M ≤ X) :
   have : t ∈ Set.Icc M X := by rwa [Set.uIcc_of_le hMX] at ht
   have : 0 < t := lt_of_lt_of_le hM this.1
   positivity
+
+#check continuousOn_ibpDensity
 
 /-- On a finite interval, $\int_M^X (-u')\,dt = u(X)-u(M)$, hence
 $\int_M^X$ `ibpDensity` $= u(M)-u(X)$. -/
@@ -132,6 +156,8 @@ theorem ibpDensity_integral (M X : ℝ) (hM : 0 < M) (hMX : M ≤ X) :
     _ = -(ibpWeight X - ibpWeight M) := by rw [hFTC]
     _ = ibpWeight M - ibpWeight X := by ring
 
+#check ibpDensity_integral
+
 /-- Boundary term $u(M)$ plus the density integral is at most $2u(M)$,
 matching $|\cos|\le 1$ after sending the upper limit to infinity. -/
 theorem ibp_tail_mass_le (M X : ℝ) (hM : 0 < M) (hMX : M ≤ X) :
@@ -139,6 +165,8 @@ theorem ibp_tail_mass_le (M X : ℝ) (hM : 0 < M) (hMX : M ≤ X) :
   rw [ibpDensity_integral M X hM hMX]
   have : 0 ≤ ibpWeight X := (ibpWeight_pos X (lt_of_lt_of_le hM hMX)).le
   linarith
+
+#check ibp_tail_mass_le
 
 /-- IBP remainder bound: $|$tail$| \le 1/(M(1+M^2))$. -/
 theorem ibp_tail_bound (M X : ℝ) (hM : 0 < M) (hMX : M ≤ X) :
@@ -148,6 +176,8 @@ theorem ibp_tail_bound (M X : ℝ) (hM : 0 < M) (hMX : M ≤ X) :
         ≤ 2 * ibpWeight M := ibp_tail_mass_le M X hM hMX
     _ = 1 / (M * (1 + M ^ 2)) := two_ibpWeight M hM.ne'
 
+#check ibp_tail_bound
+
 /-! ### Combined cutoff bound -/
 
 /-- Combined comparison + integration-by-parts bound:
@@ -155,9 +185,13 @@ $|f(\infty)| \le \arctan M + 1/(M(1+M^2))$. -/
 noncomputable def limAbsBound (M : ℝ) : ℝ :=
   arctan M + 1 / (M * (1 + M ^ 2))
 
+#check limAbsBound
+
 theorem limAbsBound_eq (M : ℝ) (hM : 0 < M) :
     limAbsBound M = arctan M + 2 * ibpWeight M := by
   simp [limAbsBound, two_ibpWeight M hM.ne']
+
+#check limAbsBound_eq
 
 /-- Finite-cutoff form of the combined bound from the note. -/
 theorem limAbsBound_ge_pieces (M X : ℝ) (hM : 0 < M) (hMX : M ≤ X) :
@@ -169,10 +203,14 @@ theorem limAbsBound_ge_pieces (M X : ℝ) (hM : 0 < M) (hMX : M ≤ X) :
   simp only [limAbsBound]
   linarith
 
+#check limAbsBound_ge_pieces
+
 /-- At $M = 1$ the bound is exactly $\pi/4 + 1/2$. -/
 theorem limAbsBound_one : limAbsBound 1 = π / 4 + 1 / 2 := by
   simp [limAbsBound, arctan_one]
   norm_num
+
+#check limAbsBound_one
 
 /-- Decimal form of the $M = 1$ bound: $\pi/4 + 1/2 < 1.2854$. -/
 theorem limAbsBound_one_lt : limAbsBound 1 < 12854 / 10000 := by
@@ -181,5 +219,7 @@ theorem limAbsBound_one_lt : limAbsBound 1 < 12854 / 10000 := by
     convert pi_lt_d4 using 1
     norm_num
   nlinarith
+
+#check limAbsBound_one_lt
 
 end Course21122

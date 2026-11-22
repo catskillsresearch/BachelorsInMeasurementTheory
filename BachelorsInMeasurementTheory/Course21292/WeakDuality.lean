@@ -26,6 +26,8 @@ theorem transpose_dot_assoc {m n : ℕ} (A : Fin m → Fin n → ℚ)
   intro i _
   ring
 
+#check transpose_dot_assoc
+
 theorem weak_duality {m n : ℕ} (A : Fin m → Fin n → ℚ)
     (b : Fin m → ℚ) (c : Fin n → ℚ)
     (x : Fin n → ℚ) (y : Fin m → ℚ)
@@ -57,6 +59,8 @@ theorem weak_duality {m n : ℕ} (A : Fin m → Fin n → ℚ)
       nlinarith
     exact Finset.sum_le_sum fun j _ => h_term j
   exact le_trans h1 h2
+
+#check weak_duality
 
 end LPDuality
 

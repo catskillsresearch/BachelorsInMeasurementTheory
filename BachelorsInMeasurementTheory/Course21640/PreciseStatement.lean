@@ -20,9 +20,13 @@ structure DominatedExtension {V : Type*} [AddCommGroup V] [Module ℝ V]
   extends_φ0 : ∀ x : M, φ x = φ0 x
   dominated : ∀ x : V, φ x ≤ p x
 
+#check DominatedExtension
+
 /-- Precise statement of Hahn–Banach (dominated extension form). -/
 def HahnBanachStatement (V : Type*) [AddCommGroup V] [Module ℝ V] : Prop :=
   ∀ (p : SublinearFunctional V) (M : Submodule ℝ V) (φ0 : M →ₗ[ℝ] ℝ),
     (∀ x : M, φ0 x ≤ p x) → Nonempty (DominatedExtension p M φ0)
+
+#check HahnBanachStatement
 
 end Course21640

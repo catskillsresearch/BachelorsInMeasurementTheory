@@ -12,7 +12,11 @@ namespace Course21373Numerical
 /-! ### Numerical / Computational Example -/
 
 def orbit1 : Finset (Fin 3) := {0, 1}
+
+#check orbit1
 def orbit2 : Finset (Fin 3) := {2}
+
+#check orbit2
 
 -- Both orbit joins are disjoint and partition the full set of atoms
 #eval (orbit1 ∩ orbit2 == (∅ : Finset (Fin 3)))  -- true
@@ -21,6 +25,8 @@ def orbit2 : Finset (Fin 3) := {2}
 -- The 4 fixed points of the action in P({0,1,2})
 def fixed_elements : List (Finset (Fin 3)) :=
   [∅, orbit1, orbit2, orbit1 ∪ orbit2]
+
+#check fixed_elements
 
 #eval fixed_elements.length                      -- 4
 

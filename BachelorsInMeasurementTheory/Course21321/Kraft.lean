@@ -25,13 +25,23 @@ noncomputable section
 /-- Kraft–Pratt–Seidenberg difference vectors in `ℝ⁵`. These are data, not a
 new class: they assemble into a particular `ScottPair` below. -/
 def y1 : Fin 5 → ℝ := ![-1, -1, 1, 1, 0]
+
+#check y1
 def y2 : Fin 5 → ℝ := ![-1, 1, -1, 0, 1]
+
+#check y2
 def y3 : Fin 5 → ℝ := ![1, -1, -1, 1, 0]
+
+#check y3
 def y4 : Fin 5 → ℝ := ![1, 1, 1, -2, -1]
+
+#check y4
 
 theorem kraft_sum_zero : y1 + y2 + y3 + y4 = 0 := by
   ext i
   fin_cases i <;> norm_num [y1, y2, y3, y4]
+
+#check kraft_sum_zero
 
 /-- A concrete Scott pair — an inhabitant, like a particular monoid, not a
 new typeclass. -/
@@ -39,11 +49,15 @@ def KraftPair : ScottPair ℝ (Fin 5 → ℝ) where
   X := ∅
   Y := {y1, y2, y3, y4}
 
+#check KraftPair
+
 lemma kraftY_sum : ∑ y ∈ KraftPair.Y, y = y1 + y2 + y3 + y4 := by
   ext i
   rw [Finset.sum_apply]
   simp [KraftPair]
   fin_cases i <;> norm_num [y1, y2, y3, y4]
+
+#check kraftY_sum
 
 /-- Unit weights on the four Kraft vectors are a `CancellationWitness`. -/
 instance : CancellationWitness KraftPair where
@@ -66,8 +80,12 @@ theorem not_separable_of_cancellationWitness
   have inst : NoCancellation P := NoCancellation.of_separable (P := P)
   exact inst.no_cancel w.c w.d w.c_nonneg w.d_nonneg w.d_mass w.sum_zero
 
+#check not_separable_of_cancellationWitness
+
 theorem KraftPair.not_separable : ¬ Separable KraftPair :=
   not_separable_of_cancellationWitness KraftPair
+
+#check KraftPair.not_separable
 
 end
 

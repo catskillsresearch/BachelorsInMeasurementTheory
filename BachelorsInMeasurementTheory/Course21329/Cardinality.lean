@@ -19,4 +19,6 @@ theorem ultrafilter_cardinality {S_B : Type*} (card_B : Cardinal)
   rw [hB] at h_upper
   exact le_antisymm h_upper h_lower
 
+#check ultrafilter_cardinality
+
 end Course21329

@@ -12,10 +12,14 @@ namespace Course21355
 def IsPeakPoint (x : ℕ → ℝ) (m : ℕ) : Prop :=
   ∀ n, m < n → x n ≤ x m
 
+#check IsPeakPoint
+
 /-- A peak point bounds the entire tail. -/
 theorem peak_bounds_tail (x : ℕ → ℝ) {m k : ℕ} (hm : IsPeakPoint x m) (hk : m < k) :
     x k ≤ x m :=
   hm k hk
+
+#check peak_bounds_tail
 
 /-- An infinite set of peaks is unbounded in \(\mathbb{N}\). -/
 theorem infinite_peaks_unbounded (x : ℕ → ℝ)
@@ -28,6 +32,8 @@ theorem infinite_peaks_unbounded (x : ℕ → ℝ)
     exact lt_of_not_ge fun hge => h n hge hn
   exact hinf ((Set.finite_Iio N).subset hsub)
 
+#check infinite_peaks_unbounded
+
 /-- If there are no peaks after \(N\), the sequence keeps ascending. -/
 theorem ascent_of_no_late_peaks (x : ℕ → ℝ) {N k : ℕ}
     (hN : ∀ m ≥ N, ¬ IsPeakPoint x m) (hk : N ≤ k) :
@@ -35,5 +41,7 @@ theorem ascent_of_no_late_peaks (x : ℕ → ℝ) {N k : ℕ}
   have : ¬ IsPeakPoint x k := hN k hk
   simp [IsPeakPoint] at this
   exact this
+
+#check ascent_of_no_late_peaks
 
 end Course21355

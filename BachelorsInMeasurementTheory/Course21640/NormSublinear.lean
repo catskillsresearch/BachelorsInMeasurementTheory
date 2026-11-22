@@ -21,10 +21,14 @@ def normSublinear (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
     simp [norm_smul, abs_of_nonneg hc]
     ring
 
+#check normSublinear
+
 theorem normSublinear_apply {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (C : ℝ) (hC : 0 ≤ C) (f : V) :
     (normSublinear V C hC) f = C * ‖f‖ :=
   rfl
+
+#check normSublinear_apply
 
 end
 

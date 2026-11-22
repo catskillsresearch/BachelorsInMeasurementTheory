@@ -24,6 +24,8 @@ theorem continuous_bool_and (x y : B) :
   exact continuous_of_discreteTopology.comp
     ((@continuous_apply B (fun _ => Bool) _ x).prodMk (@continuous_apply B (fun _ => Bool) _ y))
 
+#check continuous_bool_and
+
 theorem continuous_bool_or (x y : B) :
     Continuous (fun f : B → Bool => f x || f y) := by
   have : (fun f : B → Bool => f x || f y) = (fun p : Bool × Bool => p.1 || p.2) ∘ (fun f => (f x, f y)) := rfl
@@ -31,11 +33,15 @@ theorem continuous_bool_or (x y : B) :
   exact continuous_of_discreteTopology.comp
     ((@continuous_apply B (fun _ => Bool) _ x).prodMk (@continuous_apply B (fun _ => Bool) _ y))
 
+#check continuous_bool_or
+
 theorem continuous_bool_not (x : B) :
     Continuous (fun f : B → Bool => !f x) := by
   have : (fun f : B → Bool => !f x) = (! ·) ∘ (fun f => f x) := rfl
   rw [this]
   exact continuous_of_discreteTopology.comp (@continuous_apply B (fun _ => Bool) _ x)
+
+#check continuous_bool_not
 
 /-- The set of homomorphisms as an explicit intersection of closed equalizer sets in `B → Bool`. -/
 def isHomSet : Set (B → Bool) :=
@@ -44,6 +50,8 @@ def isHomSet : Set (B → Bool) :=
   (⋂ (x : B) (y : B), { f | f (x ⊓ y) = (f x && f y) }) ∩
   (⋂ (x : B) (y : B), { f | f (x ⊔ y) = (f x || f y) }) ∩
   (⋂ (x : B), { f | f (xᶜ) = (!f x) })
+
+#check isHomSet
 
 theorem isHomSet_isClosed : IsClosed (isHomSet B) := by
   dsimp [isHomSet]
@@ -56,6 +64,8 @@ theorem isHomSet_isClosed : IsClosed (isHomSet B) := by
     exact isClosed_eq (@continuous_apply B (fun _ => Bool) _ (x ⊔ y)) (continuous_bool_or B x y)
   · refine isClosed_iInter (fun x => ?_)
     exact isClosed_eq (@continuous_apply B (fun _ => Bool) _ (xᶜ)) (continuous_bool_not B x)
+
+#check isHomSet_isClosed
 
 theorem isBooleanHom_iff_mem_isHomSet (f : B → Bool) :
     IsBooleanHom f ↔ f ∈ isHomSet B := by
@@ -70,6 +80,8 @@ theorem isBooleanHom_iff_mem_isHomSet (f : B → Bool) :
       fun x y => (Set.mem_iInter.mp (Set.mem_iInter.mp hi x)) y,
       fun x y => (Set.mem_iInter.mp (Set.mem_iInter.mp hs x)) y,
       fun x => Set.mem_iInter.mp hc x⟩
+
+#check isBooleanHom_iff_mem_isHomSet
 
 end StoneRepresentation
 

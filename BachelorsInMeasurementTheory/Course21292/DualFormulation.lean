@@ -19,9 +19,13 @@ namespace LPDuality
 def dualObjective (y : Fin 3 → ℚ) : ℚ :=
   dot b_inst y
 
+#check dualObjective
+
 /-- Dual constraints \(A^\top y \le c\), \(y \ge 0\). -/
 def DualFeasible (y : Fin 3 → ℚ) : Prop :=
   NonNeg y ∧ ∀ j, matTransposeMulVec A_inst y j ≤ c_inst j
+
+#check DualFeasible
 
 theorem dual_constraint_0 (y : Fin 3 → ℚ) :
     matTransposeMulVec A_inst y 0 = 2 * y 0 + y 1 := by
@@ -29,17 +33,23 @@ theorem dual_constraint_0 (y : Fin 3 → ℚ) :
   rw [Fin.sum_univ_three]
   ring
 
+#check dual_constraint_0
+
 theorem dual_constraint_1 (y : Fin 3 → ℚ) :
     matTransposeMulVec A_inst y 1 = y 0 + 2 * y 1 := by
   dsimp [matTransposeMulVec, A_inst]
   rw [Fin.sum_univ_three]
   ring
 
+#check dual_constraint_1
+
 theorem dual_constraint_2 (y : Fin 3 → ℚ) :
     matTransposeMulVec A_inst y 2 = y 2 := by
   dsimp [matTransposeMulVec, A_inst]
   rw [Fin.sum_univ_three]
   ring
+
+#check dual_constraint_2
 
 end LPDuality
 

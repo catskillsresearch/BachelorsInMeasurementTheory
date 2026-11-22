@@ -31,6 +31,8 @@ theorem one_step_bounds {V : Type*} [AddCommGroup V] [Module ℝ V]
     le_trans (by simpa [map_add] using hdom (m₁ + m₂)) hp
   linarith
 
+#check one_step_bounds
+
 end
 
 end Course21640

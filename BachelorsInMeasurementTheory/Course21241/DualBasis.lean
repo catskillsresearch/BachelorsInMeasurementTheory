@@ -19,11 +19,15 @@ def e_star (i : Fin 3) : V →ₗ[ℝ] ℝ where
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
+#check e_star
+
 /-- Duality relation: \(e^* i\,(e\,j) = \delta_{ij}\). -/
 theorem e_star_apply_e (i j : Fin 3) :
     e_star i (e j) = if i = j then (1 : ℝ) else 0 := by
   dsimp [e_star, e]
   fin_cases i <;> fin_cases j <;> rfl
+
+#check e_star_apply_e
 
 /-- Every linear functional \(\varphi \in V^*\) expands uniquely in the dual basis. -/
 theorem dual_eq_sum (φ : V →ₗ[ℝ] ℝ) :
@@ -38,5 +42,7 @@ theorem dual_eq_sum (φ : V →ₗ[ℝ] ℝ) :
   apply Finset.sum_congr rfl
   intro i _
   rw [LinearMap.map_smul, smul_eq_mul, mul_comm]
+
+#check dual_eq_sum
 
 end Course21241

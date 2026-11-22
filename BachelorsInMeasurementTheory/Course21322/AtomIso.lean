@@ -25,6 +25,8 @@ theorem atomToStone_injective : Function.Injective (atomToStone (α := α)) := b
     simpa [atomToStone, principalHom] using this
   exact (Set.mem_singleton_iff.mp hb).symm
 
+#check atomToStone_injective
+
 /-- Every Stone homomorphism on `Set α` is the principal evaluation at some atom. -/
 theorem stoneToAtom_surjective (u : StoneSpace α) :
     ∃ a : α, atomToStone a = u := by
@@ -79,9 +81,13 @@ theorem stoneToAtom_surjective (u : StoneSpace α) :
         contradiction
     simp [has, h_fs_false]
 
+#check stoneToAtom_surjective
+
 /-- Canonical bijection between the atom set and the Stone space of a finite algebra. -/
 noncomputable def atomEquivStone : α ≃ StoneSpace α :=
   Equiv.ofBijective atomToStone ⟨atomToStone_injective, stoneToAtom_surjective⟩
+
+#check atomEquivStone
 
 end FiniteStoneCollapse
 

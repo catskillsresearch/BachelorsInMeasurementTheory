@@ -20,6 +20,8 @@ structure SublinearFunctional (V : Type*) [AddCommGroup V] [Module ℝ V] where
   map_add_le : ∀ x y : V, toFun (x + y) ≤ toFun x + toFun y
   map_smul_nonneg : ∀ (c : ℝ) (x : V), 0 ≤ c → toFun (c • x) = c * toFun x
 
+#check SublinearFunctional
+
 instance (V : Type*) [AddCommGroup V] [Module ℝ V] :
     CoeFun (SublinearFunctional V) (fun _ => V → ℝ) where
   coe p := p.toFun

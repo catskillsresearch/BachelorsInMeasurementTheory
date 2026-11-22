@@ -18,4 +18,6 @@ theorem representation_on_B (Λ : StoneFunctional B) (hpos : IsPositive Λ)
     0 ≤ restrictToB Λ a ∧ restrictToB Λ a ≤ restrictToB Λ b :=
   ⟨positive_on_indicators Λ hpos a, restrict_mono Λ hR hab⟩
 
+#check representation_on_B
+
 end Course21410

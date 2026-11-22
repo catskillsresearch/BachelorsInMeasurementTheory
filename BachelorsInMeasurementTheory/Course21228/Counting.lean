@@ -38,6 +38,8 @@ def validPairsEquiv (x y : Fin n → α) (hinj : PairwiseDistinct x)
     have h_eq : π i = τ (σ i) := hinj h
     exact (symm_apply_eq τ).mpr h_eq
 
+#check validPairsEquiv
+
 /-- The exact number of valid pairs is \(n!\). -/
 theorem validPairs_card [DecidableEq α] (x y : Fin n → α)
     (hinj : PairwiseDistinct x) (τ : Perm (Fin n)) (hy : y = x ∘ τ) :
@@ -46,15 +48,21 @@ theorem validPairs_card [DecidableEq α] (x y : Fin n → α)
   rw [Fintype.card_perm]
   rw [Fintype.card_fin]
 
+#check validPairs_card
+
 theorem validPairs_card_of_perm [DecidableEq α] (x y : Fin n → α)
     (hinj : Function.Injective x) (τ : Perm (Fin n)) (hy : y = x ∘ τ) :
     Fintype.card { p : Perm (Fin n) × Perm (Fin n) // ValidPair x y p } = Nat.factorial n :=
   validPairs_card x y hinj τ hy
+
+#check validPairs_card_of_perm
 
 theorem validPairs_card_of_compat [DecidableEq α] (x y : Fin n → α)
     (hinj : PairwiseDistinct x) (hcompat : MultisetCompatible x y) :
     Fintype.card { p : Perm (Fin n) × Perm (Fin n) // ValidPair x y p } = Nat.factorial n := by
   rcases hcompat with ⟨τ, hy⟩
   exact validPairs_card x y hinj τ hy
+
+#check validPairs_card_of_compat
 
 end Course21228

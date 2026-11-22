@@ -12,4 +12,6 @@ namespace Course21355
 theorem compact_Icc (a b : ℝ) : IsCompact (Set.Icc a b) :=
   isCompact_Icc
 
+#check compact_Icc
+
 end Course21355

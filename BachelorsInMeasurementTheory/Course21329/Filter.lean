@@ -19,12 +19,18 @@ class IsFilter (F : Set B) : Prop where
   upward : ∀ ⦃x y : B⦄, x ∈ F → x ≤ y → y ∈ F
   inf_closed : ∀ ⦃x y : B⦄, x ∈ F → y ∈ F → x ⊓ y ∈ F
 
+#check IsFilter
+
 /-- A filter is proper if it does not contain the bottom element `⊥`. -/
 class IsProperFilter (F : Set B) : Prop extends IsFilter F where
   not_bot : ⊥ ∉ F
 
+#check IsProperFilter
+
 /-- An ultrafilter is a maximal proper filter under subset inclusion. -/
 class IsUltrafilter (U : Set B) : Prop extends IsProperFilter U where
   maximal : ∀ ⦃F : Set B⦄, IsProperFilter F → U ⊆ F → U = F
+
+#check IsUltrafilter
 
 end Course21329

@@ -18,12 +18,16 @@ def restrictToIndicators {X : Type*} [TopologicalSpace X]
     {B : Type*} (χ : B → C(X, ℝ)) (φ : C(X, ℝ) →ₗ[ℝ] ℝ) : B → ℝ :=
   fun b => φ (χ b)
 
+#check restrictToIndicators
+
 theorem restrict_extends {X : Type*} [TopologicalSpace X] {B : Type*}
     (χ : B → C(X, ℝ)) (φ0 : C(X, ℝ) →ₗ[ℝ] ℝ) (φ : C(X, ℝ) →ₗ[ℝ] ℝ)
     (h : ∀ b, φ (χ b) = φ0 (χ b)) :
     restrictToIndicators χ φ = restrictToIndicators χ φ0 := by
   funext b
   exact h b
+
+#check restrict_extends
 
 /-- Completing Scott 4.1: the positive extension, evaluated on Stone
     indicators, agrees with the original finitely additive assignment. -/
@@ -33,6 +37,8 @@ theorem scott41_restriction {X : Type*} [TopologicalSpace X] {B : Type*}
     restrictToIndicators χ φ = μ0 := by
   funext b
   exact h b
+
+#check scott41_restriction
 
 end
 

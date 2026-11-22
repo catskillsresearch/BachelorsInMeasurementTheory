@@ -15,13 +15,19 @@ structure NonzeroDenomInt where
   den : ℤ
   den_ne_zero : den ≠ 0
 
+#check NonzeroDenomInt
+
 /-- The relation (a, b) ~ (c, d) ↔ a * d = b * c -/
 def Rel (x y : NonzeroDenomInt) : Prop :=
   x.num * y.den = x.den * y.num
 
+#check Rel
+
 lemma rel_refl (x : NonzeroDenomInt) : Rel x x := by
   dsimp [Rel]
   ring
+
+#check rel_refl
 
 lemma rel_symm {x y : NonzeroDenomInt} (h : Rel x y) : Rel y x := by
   dsimp [Rel] at *
@@ -29,6 +35,8 @@ lemma rel_symm {x y : NonzeroDenomInt} (h : Rel x y) : Rel y x := by
     y.num * x.den = x.den * y.num := by ring
     _ = x.num * y.den := h.symm
     _ = y.den * x.num := by ring
+
+#check rel_symm
 
 lemma rel_trans {x y z : NonzeroDenomInt} (h1 : Rel x y) (h2 : Rel y z) : Rel x z := by
   dsimp [Rel] at *
@@ -49,8 +57,12 @@ lemma rel_trans {x y z : NonzeroDenomInt} (h1 : Rel x y) (h2 : Rel y z) : Rel x 
   | inl h => exact sub_eq_zero.mp h
   | inr h => exact False.elim (hd h)
 
+#check rel_trans
+
 instance nonzeroDenomIntSetoid : Setoid NonzeroDenomInt where
   r := Rel
   iseqv := ⟨rel_refl, rel_symm, rel_trans⟩
+
+#check nonzeroDenomIntSetoid
 
 end Course21127

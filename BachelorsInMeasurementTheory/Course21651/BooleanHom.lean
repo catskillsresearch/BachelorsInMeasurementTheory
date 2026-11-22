@@ -23,9 +23,13 @@ class IsBooleanHom {B : Type*} [BooleanAlgebra B] (f : B → Bool) : Prop where
   map_sup : ∀ x y, f (x ⊔ y) = (f x || f y)
   map_compl : ∀ x, f (xᶜ) = (!f x)
 
+#check IsBooleanHom
+
 /-- The Stone space $X = \mathrm{Stone}(B)$ realized as the subtype of homomorphisms in `B → Bool`. -/
 @[reducible]
 def StoneSpace : Type _ := { f : B → Bool // IsBooleanHom f }
+
+#check StoneSpace
 
 end StoneRepresentation
 

@@ -24,11 +24,17 @@ def w3 : Fin 3 → ℝ
   | 1 => 0.5
   | 2 => 0.3
 
+#check w3
+
 lemma w3_sum : ∑ x : Fin 3, w3 x = 1 := by
   rw [Fin.sum_univ_three]
   norm_num [w3]
 
+#check w3_sum
+
 def testSet : Set (Fin 3) := {0, 2}
+
+#check testSet
 
 /-- Direct calculation of the atomic measure on {0, 2}: 0.2 + 0.3 = 0.5 -/
 theorem atomic_test_eval : atomicMeasure w3 testSet = 0.5 := by
@@ -37,10 +43,14 @@ theorem atomic_test_eval : atomicMeasure w3 testSet = 0.5 := by
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Fin.ext_iff]
   norm_num [w3]
 
+#check atomic_test_eval
+
 /-- Calculation via the Stone representation map on {0, 2}: 0.2 + 0.3 = 0.5 -/
 theorem stone_test_eval : stoneMeasure w3 testSet = 0.5 := by
   rw [stone_measure_eq_atomic_measure]
   exact atomic_test_eval
+
+#check stone_test_eval
 
 end FiniteStoneCollapse
 

@@ -61,6 +61,8 @@ theorem measure_union {α : Type*} [Fintype α]
   rw [eq1, eq2]
   ring
 
+#check measure_union
+
 /-- GLUE LEMMA 2: Monotonicity of finitely additive measures. -/
 theorem measure_mono {α : Type*} [Fintype α]
     (w : α → ℝ) (hw_nonneg : ∀ x, 0 ≤ w x) (hw_sum : ∑ x, w x = 1)
@@ -76,6 +78,8 @@ theorem measure_mono {α : Type*} [Fintype α]
   · exact hw_nonneg x
   · exact le_rfl
 
+#check measure_mono
+
 /-- GLUE LEMMA 3: Preservation of qualitative preference order by linear functional restriction. -/
 theorem qualitative_agreement {α : Type*} [Fintype α]
     (w : α → ℝ) (hw_nonneg : ∀ x, 0 ≤ w x) (hw_sum : ∑ x, w x = 1)
@@ -84,5 +88,7 @@ theorem qualitative_agreement {α : Type*} [Fintype α]
     (measureOfWeights w hw_nonneg hw_sum).prob A ≤ (measureOfWeights w hw_nonneg hw_sum).prob B := by
   dsimp [measureOfWeights]
   linarith
+
+#check qualitative_agreement
 
 end Course21410
