@@ -1,8 +1,9 @@
 [![Lean 4](https://img.shields.io/github/actions/workflow/status/catskillsresearch/BachelorsInMeasurementTheory/build.yml?label=Lean%204)](https://github.com/catskillsresearch/BachelorsInMeasurementTheory/actions/workflows/build.yml)
+[![HAL.science hal-05776281v1](https://img.shields.io/badge/HAL.science-hal--05776281v1-0f766e.svg)](https://hal.science/hal-05776281) 
 
 # Bachelors In Measurement Theory
 
-The accompanying report, *Bachelors In Measurement Theory*, is by **Lars Warren Ericson** (independent researcher, d/b/a Catskills Research Company). It is being prepared for the Carnegie Mellon University School of Computer Science Technical Report series as **CMU-CS-26-XXX**.
+The accompanying report, *Bachelors In Measurement Theory*, is by **Lars Warren Ericson** (independent researcher, d/b/a Catskills Research Company).
 
 This repository reconstructs an undergraduate path through the CMU 21-xxx catalog, sequenced so that Dana Scott's 1964 measurement theorems (1.1--4.1) and their extension to infinite Boolean algebras can be proved end to end. Each course contributes one problem that requires the full toolkit of that course. Solutions are written in English and formalized in Lean 4 / Mathlib.
 
