@@ -15,6 +15,7 @@ figures/deps/*
 !figures/deps/*.svg
 dist/
 00README.json
+/hexagon/
 
 # LaTeX build artifacts (the .pdf deliverable is kept)
 *.aux
