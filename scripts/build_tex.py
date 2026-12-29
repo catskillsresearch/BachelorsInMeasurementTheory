@@ -218,6 +218,89 @@ def github_math_to_tex(text: str) -> str:
     return text
 
 
+def repair_math_delimiters(text: str) -> str:
+    """Close a few prose spans whose Markdown delimiter is a stray backtick.
+
+    Some course notes open math with ``$`` and close it with a backtick, or
+    open inline code with a backtick and close it with ``$``.  A regex that
+    ignores intervening spans corrupts neighbouring code and math, so this
+    walks each prose line and rewrites a closer only when the opener is
+    still unmatched.  Fenced Lean and Mermaid blocks are left unchanged.
+    """
+
+    def repair_line(line: str) -> str:
+        out: list[str] = []
+        i = 0
+        n = len(line)
+        while i < n:
+            ch = line[i]
+            if ch == "`":
+                j = i + 1
+                closed = False
+                while j < n:
+                    if line[j] == "`":
+                        out.append(line[i : j + 1])
+                        i = j + 1
+                        closed = True
+                        break
+                    if line[j] == "$":
+                        # Inline code closed by a stray dollar.
+                        out.append("$" + line[i + 1 : j] + "$")
+                        i = j + 1
+                        closed = True
+                        break
+                    j += 1
+                if not closed:
+                    out.append(line[i:])
+                    break
+                continue
+            if ch == "$":
+                j = i + 1
+                closed = False
+                while j < n:
+                    if line[j] == "$":
+                        out.append(line[i : j + 1])
+                        i = j + 1
+                        closed = True
+                        break
+                    if line[j] == "`":
+                        # Math closed by a stray backtick.
+                        out.append(line[i:j] + "$")
+                        i = j + 1
+                        closed = True
+                        break
+                    j += 1
+                if not closed:
+                    out.append(line[i:])
+                    break
+                continue
+            out.append(ch)
+            i += 1
+        return "".join(out)
+
+    repaired: list[str] = []
+    in_fence = False
+    for line in text.splitlines(keepends=True):
+        stripped = line.lstrip()
+        if stripped.startswith("```"):
+            in_fence = not in_fence
+            repaired.append(line)
+            continue
+        if in_fence:
+            repaired.append(line)
+            continue
+        newline = ""
+        body = line
+        if body.endswith("\n"):
+            newline = "\n"
+            body = body[:-1]
+            if body.endswith("\r"):
+                newline = "\r\n"
+                body = body[:-1]
+        repaired.append(repair_line(body) + newline)
+    return "".join(repaired)
+
+
 def strip_html_comments(text: str) -> str:
     return HTML_COMMENT.sub("", text)
 
@@ -403,6 +486,13 @@ def replace_fences(
                     safe_name += ".lean"
                 placeholders[key] = lean_block_latex(body, safe_name, github_rel)
                 out.append(f"\n\n{key}\n\n")
+            elif lang == "latex":
+                # Raw LaTeX fences (the bibliography block) must stay TeX,
+                # not become a listings reprint.
+                key = f"LATEXINCLUDE{other_idx:03d}"
+                other_idx += 1
+                placeholders[key] = body.strip() + "\n"
+                out.append(f"\n\n{key}\n\n")
             elif lang == "mermaid":
                 key = f"FIGINCLUDE{other_idx:03d}"
                 rel_path, hotspots = render_mermaid(body, figure_idx)
@@ -433,7 +523,17 @@ def replace_fences(
 
 
 def pandoc_to_latex(markdown: str, shift: bool = True) -> str:
-    cmd = ["pandoc", "-f", "markdown+tex_math_dollars+raw_tex+smart", "-t", "latex", "--wrap=none"]
+    cmd = [
+        "pandoc",
+        "-f",
+        "markdown+tex_math_dollars+raw_tex+smart",
+        "-t",
+        "latex",
+        "--wrap=none",
+        "--natbib",
+        "--bibliography",
+        str(ROOT / "references.bib"),
+    ]
     if shift:
         cmd += ["--shift-heading-level-by=-1"]
     proc = subprocess.run(cmd, input=markdown, text=True, capture_output=True, check=False)
@@ -477,6 +577,8 @@ def cleanup_pandoc_latex(latex: str) -> str:
     # Numbered top-level sections start on a new page.  \section* (TOC/LOF)
     # is emitted in the title page, not here.
     latex = latex.replace(r"\section{", r"\clearpage\section{")
+    # Pandoc writes a starred superscript as ^\*, which pdfLaTeX rejects.
+    latex = latex.replace(r"^\*", r"^{*}")
     return latex
 
 
@@ -569,7 +671,7 @@ def main() -> int:
     body = drop_title_block(body)
     abstract_md, body = extract_abstract(body)
     body = strip_manual_section_numbers(body)
-    body = github_math_to_tex(body)
+    body = repair_math_delimiters(github_math_to_tex(body))
     body, placeholders = replace_fences(body, figure_captions, lean_titles)
 
     latex_body = pandoc_to_latex(body, shift=True)
@@ -577,7 +679,11 @@ def main() -> int:
     latex_body = cleanup_pandoc_latex(latex_body)
     latex_body = insert_appendix_command(latex_body)
 
-    abstract_latex = pandoc_to_latex(github_math_to_tex(abstract_md), shift=False) if abstract_md else ""
+    abstract_latex = (
+        pandoc_to_latex(repair_math_delimiters(github_math_to_tex(abstract_md)), shift=False)
+        if abstract_md
+        else ""
+    )
     abstract_latex = cleanup_abstract_latex(abstract_latex)
 
     document = (

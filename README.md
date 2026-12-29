@@ -256,3 +256,12 @@ bash scripts/build_pdf.sh
 ```
 
 `lake build` typechecks `BachelorsInMeasurementTheory`. The PDF script flattens the TOC-linked note tree from `BachelorsInMeasurementTheory.md`, writes `BachelorsInMeasurementTheory.tex`, and compiles the report PDF.
+
+## Hexagon package
+
+```bash
+bash scripts/build_tex.sh
+python3 scripts/build_hexagon.py
+```
+
+This writes the flat submission archive [`BachelorsInMeasurementTheory-hexagon.zip`](BachelorsInMeasurementTheory-hexagon.zip): pdfLaTeX + BibTeX, Lean listings inlined, figures beside the main `.tex`. `ScottMeasurement1964.pdf` is the 1964 source paper and is not included. `report/` holds the Markdown sections linked from the report barrel.
