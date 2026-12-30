@@ -20,16 +20,16 @@ digraph Course21720 {
   MRiesz [label="Riesz", fillcolor="#dbeafe", color="#1d4ed8", fontcolor="#1e3a8a"];
   MStoneMeasure [label="StoneMeasure", fillcolor="#dbeafe", color="#1d4ed8", fontcolor="#1e3a8a"];
 
-  LTacticTypeStar -> MBoundedness;
   LTopologyContinuousMapCompact -> MBoundedness;
+  LTacticTypeStar -> MBoundedness;
+  LAlgebraModuleLinearMapDefs -> MNumerical;
+  LTacticNormNumDivMod -> MNumerical;
+  LBasicRealBasic -> MNumerical;
+  LDataRatCastOrder -> MNumerical;
+  LAlgebraModuleProd -> MNumerical;
+  LTacticRingRingNF -> MNumerical;
   LTacticNormNumAbs -> MNumerical;
   LTacticNormNumOfScientific -> MNumerical;
-  LAlgebraModuleLinearMapDefs -> MNumerical;
-  LTacticRingRingNF -> MNumerical;
-  LBasicRealBasic -> MNumerical;
-  LAlgebraModuleProd -> MNumerical;
-  LTacticNormNumDivMod -> MNumerical;
-  LDataRatCastOrder -> MNumerical;
   LTacticPositivityFinset -> MRiesz;
   MBoundedness -> MRiesz;
   MBoundedness -> MStoneMeasure;

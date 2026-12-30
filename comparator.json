@@ -2,11 +2,7 @@
   "challenge_module": "BachelorsInMeasurementTheoryComparator.Challenge",
   "solution_module": "BachelorsInMeasurementTheoryComparator.Solution",
   "theorem_names": [
-    "Course21410.lexLe_bot",
-    "Course21410.lexLt_bot_top",
-    "Course21410.lex_finite_cancellation",
-    "Course21410.lexP_almost_agreeing",
-    "Course21410.no_exact_prob_of_lex",
+    "Course21410.lex_counterexample_main",
     "BachelorsInMeasurementTheoryComparator.scott11_necessity",
     "BachelorsInMeasurementTheoryComparator.scott12_necessity",
     "BachelorsInMeasurementTheoryComparator.scott13_equiv",

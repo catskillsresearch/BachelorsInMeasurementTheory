@@ -133,36 +133,28 @@ structure IsAlmostAgreeingFinitelyAdditiveProb {B : Type*} [BooleanAlgebra B]
   prob_disjoint : ∀ a b, Disjoint a b → μ (a ⊔ b) = μ a + μ b
   almost_agrees : ∀ a b, R a b → μ a ≤ μ b
 
-/-- Nonnegativity of `lexLe`: `∅ ≼ A` for every event `A`. -/
-theorem lexLe_bot (A : FinCofinNat) : lexLe ⊥ A := by
-  sorry
-
-/-- Nontriviality of `lexLe`: `∅ ≺ ℕ`. -/
-theorem lexLt_bot_top : lexLt ⊥ ⊤ := by
-  sorry
-
-/-- Scott's finite cancellation axiom holds for `lexLe` on `FinCofinNat`. -/
-theorem lex_finite_cancellation {m : ℕ} (a b : Fin m → FinCofinNat) (k : Fin m)
-    (hind : ∀ x : ℕ,
-      (∑ i : Fin m, if x ∈ (a i).1 then (1 : ℝ) else 0) =
-      (∑ i : Fin m, if x ∈ (b i).1 then (1 : ℝ) else 0))
-    (hpre : ∀ i : Fin m, i ≠ k → lexLe (a i) (b i)) :
-    lexLe (b k) (a k) := by
-  sorry
-
-/-- The first coordinate `lexP` is an almost-agreeing finitely additive
-    probability measure for `lexLe` (illustrating Wakker 1981, Theorem 4 and
-    Corollary). -/
-theorem lexP_almost_agreeing :
-    IsAlmostAgreeingFinitelyAdditiveProb lexP lexLe := by
-  sorry
-
-/-- Counterexample to exact finitely additive probability representation on an
-    infinite Boolean algebra: `lexLe` on `FinCofinNat` satisfies
-    nontriviality, nonnegativity, and finite cancellation, yet admits no exact
-    finitely additive probability measure. -/
-theorem no_exact_prob_of_lex :
-    ¬ ∃ μ : FinCofinNat → ℝ, IsExactFinitelyAdditiveProb μ lexLe := by
+/-- Bundled counterexample to exact finitely additive probability
+    representation on an infinite Boolean algebra: `FinCofinNat` is an
+    infinite Boolean algebra equipped with a total preorder `lexLe`
+    satisfying nonnegativity, nontriviality, and Scott's finite cancellation
+    axiom, which admits an almost-agreeing finitely additive probability
+    measure (illustrating Wakker 1981, Theorem 4 and Corollary) yet admits no
+    exact finitely additive probability measure. -/
+theorem lex_counterexample_main :
+    Infinite FinCofinNat ∧
+    (∀ A : FinCofinNat, lexLe A A) ∧
+    (∀ A B C : FinCofinNat, lexLe A B → lexLe B C → lexLe A C) ∧
+    (∀ A B : FinCofinNat, lexLe A B ∨ lexLe B A) ∧
+    (∀ A : FinCofinNat, lexLe ⊥ A) ∧
+    lexLt ⊥ ⊤ ∧
+    (∀ {m : ℕ} (a b : Fin m → FinCofinNat) (k : Fin m),
+      (∀ x : ℕ,
+        (∑ i : Fin m, if x ∈ (a i).1 then (1 : ℝ) else 0) =
+        (∑ i : Fin m, if x ∈ (b i).1 then (1 : ℝ) else 0)) →
+      (∀ i : Fin m, i ≠ k → lexLe (a i) (b i)) →
+      lexLe (b k) (a k)) ∧
+    (∃ μ : FinCofinNat → ℝ, IsAlmostAgreeingFinitelyAdditiveProb μ lexLe) ∧
+    (¬ ∃ μ : FinCofinNat → ℝ, IsExactFinitelyAdditiveProb μ lexLe) := by
   sorry
 
 end Course21410

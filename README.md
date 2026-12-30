@@ -5,7 +5,7 @@
 
 The accompanying report, *Bachelors In Measurement Theory*, is by **Lars Warren Ericson** (independent researcher, d/b/a Catskills Research Company).
 
-This repository reconstructs an undergraduate path through the CMU 21-xxx catalog, sequenced so that Dana Scott's 1964 measurement theorems (1.1--4.1) and their extension to infinite Boolean algebras can be proved end to end. Each course contributes one problem that requires the full toolkit of that course. Solutions are written in English and formalized in Lean 4 / Mathlib.
+This repository reconstructs an undergraduate path through the CMU 21-xxx catalog, sequenced so that Dana Scott's 1964 measurement theorems (1.1--4.1) and their infinite Boolean algebra extension can be read for understanding. Each course contributes one capstone problem developed in mathematical English with an accompanying Lean 4 / Mathlib module. On infinite Boolean algebras, nontriviality, nonnegativity, and finite cancellation yield an *almost agreeing* finitely additive probability measure (Wakker 1981, Theorem 4 and Corollary), not an exact representation in general, as formalized by the finite-cofinite lexicographic counterexample in `Course21410/LexCounterexample.lean` (pointed out during the Hexagon review). Across the library, `Course21321` formalizes the necessity directions of Scott's Theorems 1.1--1.2, the full equivalence over `ℚ` for Theorem 1.3, and the 5-atom Kraft–Pratt–Seidenberg counterexample; `Course21292/Scott11.lean` formalizes weak-duality necessity; and `Course21410/Representation.lean` (`representation_on_B`) assumes a positive, preference-agreeing Stone-space functional and proves nonnegativity, normalization, finite additivity, and weak monotonicity upon restriction to `B`.
 
 The student of record for the problem set is Giovanni Fabbro. The capstone source is Dana S. Scott, *Measurement Structures and Linear Inequalities* (J. Math. Psychology 1 (1964), 233–247).
 
@@ -22,22 +22,23 @@ The pin is `leanprover/lean4:v4.36.0-rc2`.
 | `courses/` | Per-course English solutions |
 | `BachelorsInMeasurementTheory/` | Sorry-free Lean 4 formalizations |
 | `BachelorsInMeasurementTheory.lean` | Root importer |
-| `surfaces/` | One Palomar Challenge/Solution package per course (preflight only) |
+| `BachelorsInMeasurementTheoryComparator/` | Unified Palomar `Challenge.lean` / `Solution.lean` package |
+| `comparator.json`, `formalization.yaml` | Root Palomar Comparator configuration and v0.4 metadata |
 
-## Palomar preflight (surfaces)
+## Palomar package
 
-Each course has a Palomar-style front under `surfaces/CourseXXXXX/` (`Challenge.lean` holes + `Solution.lean` import). These packages are for
-**local / CI mechanical preflight only** — they are **not** submitted to the Palomar registry (that role belongs to [`scott1964`](https://github.com/catskillsresearch/scott1964)).
+The repository provides one unified Palomar challenge (`comparator.json`, `formalization.yaml`, `BachelorsInMeasurementTheoryComparator/{Challenge,Solution}.lean`) covering five substantive measurement-theory theorems, using only Lean's standard axioms (`propext`, `Quot.sound`, `Classical.choice`):
+
+1. `Course21410.lex_counterexample_main` — infinite Boolean algebra (`FinCofinNat`) with a total preorder satisfying nonnegativity, nontriviality, and finite cancellation that admits an almost-agreeing finitely additive probability measure (`lexP`, illustrating Wakker 1981, Theorem 4 and Corollary) yet admits no exact finitely additive probability measure (counterexample from the Hexagon review).
+2. `BachelorsInMeasurementTheoryComparator.scott11_necessity` — necessity direction of Scott's Theorem 1.1 over an arbitrary real vector space.
+3. `BachelorsInMeasurementTheoryComparator.scott12_necessity` — necessity direction of Scott's Theorem 1.2 over a rational vector space.
+4. `BachelorsInMeasurementTheoryComparator.scott13_equiv` — full equivalence over `ℚ` between rational non-cancellation and combinatorial finite cancellation (Scott's Theorem 1.3).
+5. `BachelorsInMeasurementTheoryComparator.kraft_pratt_seidenberg_not_separable` — Kraft–Pratt–Seidenberg 5-atom non-separability counterexample in `ℝ⁵`.
 
 ```bash
-# build one surface
-cd surfaces/Course21127 && lake update && lake build Challenge Solution
-
-# mechanical preflight for all surfaces (requires ../palomar-preflight)
+# run mechanical preflight locally (requires ../palomar-preflight at vendor/PALOMAR_PREFLIGHT_PIN)
 bash scripts/palomar_preflight.sh --mechanical-only
 ```
-
-See [`surfaces/README.md`](surfaces/README.md) and [`docs/PALOMAR_EDITORIAL_AUDIT.md`](docs/PALOMAR_EDITORIAL_AUDIT.md).
 
 ## Syllabus
 

@@ -89,7 +89,7 @@ def run_mmdc(mmd_path: Path, out_path: Path, idx: int) -> None:
         str(out_path),
         "-b",
         "white",
-        "-w",
+        "--size",
         "1600",
         "-s",
         "2",

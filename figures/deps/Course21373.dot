@@ -4,7 +4,8 @@ digraph Course21373 {
   node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
   edge [color="#334155", arrowsize=0.7];
 
-  LAlgebraBigOperatorsGroupFinsetBasic [label="Algebra.BigOperators.Group.Finset.Basic", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
+  LDataFinsetInsert [label="Data.Finset.Insert", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
+  LDataFinsetLatticeBasic [label="Data.Finset.Lattice.Basic", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
   LDataFinsetLatticeFold [label="Data.Finset.Lattice.Fold", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
   LDataFintypeBasic [label="Data.Fintype.Basic", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
   LOrderBooleanAlgebraBasic [label="Order.BooleanAlgebra.Basic", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
@@ -18,13 +19,14 @@ digraph Course21373 {
 
   LDataFinsetLatticeFold -> MAtomJoin;
   MIsBooleanAtom -> MAtomJoin;
-  MIsBooleanAtom -> MBooleanAction;
   MAtomJoin -> MBooleanAction;
+  MIsBooleanAtom -> MBooleanAction;
+  LTacticSetLike -> MIsBooleanAtom;
   LOrderBooleanAlgebraBasic -> MIsBooleanAtom;
   LTacticTypeStar -> MIsBooleanAtom;
-  LTacticSetLike -> MIsBooleanAtom;
-  LAlgebraBigOperatorsGroupFinsetBasic -> MNumerical;
+  LDataFinsetLatticeBasic -> MNumerical;
+  LDataFinsetInsert -> MNumerical;
   LDataFintypeBasic -> MRepresentation;
-  MIsBooleanAtom -> MRepresentation;
   MAtomJoin -> MRepresentation;
+  MIsBooleanAtom -> MRepresentation;
 }

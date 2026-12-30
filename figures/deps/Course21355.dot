@@ -10,7 +10,6 @@ digraph Course21355 {
   LDataIntNotation [label="Data.Int.Notation", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
   LDataNatNotation [label="Data.Nat.Notation", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
   LDataRatCastOrder [label="Data.Rat.Cast.Order", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
-  LOrderConditionallyCompleteLatticeBasic [label="Order.ConditionallyCompleteLattice.Basic", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
   LOrderIntervalFinsetNat [label="Order.Interval.Finset.Nat", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
   LOrderLatticeNat [label="Order.Lattice.Nat", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
   LTacticLemma [label="Tactic.Lemma", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
@@ -34,27 +33,26 @@ digraph Course21355 {
   MPeakPoints [label="PeakPoints", fillcolor="#dbeafe", color="#1d4ed8", fontcolor="#1e3a8a"];
   MTailExtremes [label="TailExtremes", fillcolor="#dbeafe", color="#1d4ed8", fontcolor="#1e3a8a"];
 
-  LTopologyMetricSpacePseudoDefs -> MAltSeqDiverges;
   LOrderLatticeNat -> MAltSeqDiverges;
+  LTopologyMetricSpacePseudoDefs -> MAltSeqDiverges;
   MAltSeqValues -> MAltSeqDiverges;
-  LTacticNormNumAbs -> MAltSeqValues;
-  LTacticNormNumOfScientific -> MAltSeqValues;
-  LTacticLemma -> MAltSeqValues;
+  LTacticNormNumDivMod -> MAltSeqValues;
   LBasicRealBasic -> MAltSeqValues;
   LTacticNormNumPow -> MAltSeqValues;
-  LTacticNormNumDivMod -> MAltSeqValues;
   LDataRatCastOrder -> MAltSeqValues;
-  LTopologyMetricSpacePseudoDefs -> MBolzanoWeierstrass;
-  LTopologyMetricSpacePseudoLemmas -> MBolzanoWeierstrass;
+  LTacticLemma -> MAltSeqValues;
+  LTacticNormNumAbs -> MAltSeqValues;
+  LTacticNormNumOfScientific -> MAltSeqValues;
   LTopologyOrderCompact -> MBolzanoWeierstrass;
   LTopologySequences -> MBolzanoWeierstrass;
+  LTopologyMetricSpacePseudoDefs -> MBolzanoWeierstrass;
+  LTopologyMetricSpacePseudoLemmas -> MBolzanoWeierstrass;
   MPeakPoints -> MBolzanoWeierstrass;
+  LTopologyOrderCompact -> MCompactIcc;
   LTopologyMetricSpacePseudoDefs -> MCompactIcc;
   LTopologyMetricSpacePseudoLemmas -> MCompactIcc;
-  LTopologyOrderCompact -> MCompactIcc;
   LAlgebraOrderArchimedeanRealBasic -> MCompleteness;
   LBasicRealBasic -> MCompleteness;
-  LTopologyOrderMonotoneConvergence -> MLimsupLiminfExist;
   LTopologyMetricSpacePseudoDefs -> MLimsupLiminfExist;
   LTopologyMetricSpacePseudoLemmas -> MLimsupLiminfExist;
   MTailExtremes -> MLimsupLiminfExist;
@@ -67,5 +65,4 @@ digraph Course21355 {
   LBasicRealBasic -> MPeakPoints;
   LOrderIntervalFinsetNat -> MPeakPoints;
   LAlgebraOrderArchimedeanRealBasic -> MTailExtremes;
-  LOrderConditionallyCompleteLatticeBasic -> MTailExtremes;
 }

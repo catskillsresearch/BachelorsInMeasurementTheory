@@ -20,18 +20,18 @@ digraph Course21329 {
   MStoneNonempty [label="StoneNonempty", fillcolor="#dbeafe", color="#1d4ed8", fontcolor="#1e3a8a"];
   MUltrafilterExtension [label="UltrafilterExtension", fillcolor="#dbeafe", color="#1d4ed8", fontcolor="#1e3a8a"];
 
-  LTacticTypeStar -> MCardinality;
   LSetTheoryCardinalOrder -> MCardinality;
-  LOrderDefsLattice -> MFilter;
+  LTacticTypeStar -> MCardinality;
   LTacticSetLike -> MFilter;
-  LOrderBoundedOrderBasic -> MFilter;
   LDataFinsetAttr -> MFilter;
-  MFilter -> MStoneNonempty;
+  LOrderDefsLattice -> MFilter;
+  LOrderBoundedOrderBasic -> MFilter;
   MUltrafilterExtension -> MStoneNonempty;
-  LOrderPreorderChain -> MUltrafilterExtension;
+  MFilter -> MStoneNonempty;
   LOrderZorn -> MUltrafilterExtension;
-  LTacticLemma -> MUltrafilterExtension;
   LOrderSetNotation -> MUltrafilterExtension;
+  LOrderPreorderChain -> MUltrafilterExtension;
+  LTacticLemma -> MUltrafilterExtension;
   LOrderConditionallyCompleteLatticeBasic -> MUltrafilterExtension;
   MFilter -> MUltrafilterExtension;
 }

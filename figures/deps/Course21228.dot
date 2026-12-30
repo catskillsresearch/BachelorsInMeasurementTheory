@@ -22,22 +22,22 @@ digraph Course21228 {
 
   LDataFintypeProd -> MCounting;
   LDataFintypePerm -> MCounting;
-  MGenericity -> MCounting;
   MValidPair -> MCounting;
+  MGenericity -> MCounting;
   LTacticSetLike -> MGenericity;
-  LAlgebraGroupEnd -> MGenericity;
-  LTacticTypeStar -> MGenericity;
   LDataFinsetAttr -> MGenericity;
+  LTacticTypeStar -> MGenericity;
+  LAlgebraGroupEnd -> MGenericity;
   MCounting -> MSmallN2;
   MValidPair -> MSmallN2;
   MCounting -> MSmallN3;
   MValidPair -> MSmallN3;
-  LAlgebraBigOperatorsGroupFinsetDefs -> MSymmetric;
   LDataFintypeBasic -> MSymmetric;
-  LAlgebraGroupEnd -> MSymmetric;
+  LAlgebraBigOperatorsGroupFinsetDefs -> MSymmetric;
   LTacticTypeStar -> MSymmetric;
+  LAlgebraGroupEnd -> MSymmetric;
   LTacticSetLike -> MValidPair;
-  LAlgebraGroupEnd -> MValidPair;
-  LTacticTypeStar -> MValidPair;
   LDataFinsetAttr -> MValidPair;
+  LTacticTypeStar -> MValidPair;
+  LAlgebraGroupEnd -> MValidPair;
 }

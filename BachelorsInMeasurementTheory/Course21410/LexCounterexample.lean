@@ -479,4 +479,41 @@ theorem no_exact_prob_of_lex :
   have hge := hblock_ge N
   linarith
 
+
+/-- The finite-cofinite Boolean algebra `FinCofinNat` is infinite (the
+    singletons `{n}` are pairwise distinct). -/
+theorem infinite_finCofinNat : Infinite FinCofinNat :=
+  Infinite.of_injective FinCofinNat.singleton fun _ _ h =>
+    Set.singleton_eq_singleton_iff.mp (congrArg Subtype.val h)
+
+/-- Bundled counterexample theorem: `FinCofinNat` is an infinite Boolean
+    algebra equipped with a total preorder `lexLe` satisfying nonnegativity,
+    nontriviality, and Scott's finite cancellation axiom, which admits an
+    almost-agreeing finitely additive probability measure (`lexP`) yet admits
+    no exact finitely additive probability representation. -/
+theorem lex_counterexample_main :
+    Infinite FinCofinNat ∧
+    (∀ A : FinCofinNat, lexLe A A) ∧
+    (∀ A B C : FinCofinNat, lexLe A B → lexLe B C → lexLe A C) ∧
+    (∀ A B : FinCofinNat, lexLe A B ∨ lexLe B A) ∧
+    (∀ A : FinCofinNat, lexLe ⊥ A) ∧
+    lexLt ⊥ ⊤ ∧
+    (∀ {m : ℕ} (a b : Fin m → FinCofinNat) (k : Fin m),
+      (∀ x : ℕ,
+        (∑ i : Fin m, if x ∈ (a i).1 then (1 : ℝ) else 0) =
+        (∑ i : Fin m, if x ∈ (b i).1 then (1 : ℝ) else 0)) →
+      (∀ i : Fin m, i ≠ k → lexLe (a i) (b i)) →
+      lexLe (b k) (a k)) ∧
+    (∃ μ : FinCofinNat → ℝ, IsAlmostAgreeingFinitelyAdditiveProb μ lexLe) ∧
+    (¬ ∃ μ : FinCofinNat → ℝ, IsExactFinitelyAdditiveProb μ lexLe) :=
+  ⟨infinite_finCofinNat,
+   lexLe_refl,
+   fun _ _ _ h1 h2 => lexLe_trans h1 h2,
+   lexLe_total,
+   lexLe_bot,
+   lexLt_bot_top,
+   fun a b k hind hpre => lex_finite_cancellation a b k hind hpre,
+   ⟨lexP, lexP_almost_agreeing⟩,
+   no_exact_prob_of_lex⟩
+
 end Course21410
