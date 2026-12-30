@@ -1,0 +1,166 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# BachelorsInMeasurementTheory — Palomar packaging (Challenge/Solution/comparator).
+version: v0.4
+project:
+  name: Bachelors In Measurement Theory
+  description: >-
+    A Lean 4 / Mathlib formalization of a counterexample to exact finitely
+    additive probability representation on an infinite Boolean algebra. The
+    compared theorem, Course21410.lex_counterexample_main, shows that the
+    finite-cofinite Boolean algebra of subsets of the natural numbers carries
+    a lexicographic total preorder satisfying nonnegativity, nontriviality,
+    and Scott's finite cancellation axiom, that this preorder admits an
+    almost-agreeing finitely additive probability measure, and that it admits
+    no exact finitely additive probability measure. The almost-agreeing
+    measure illustrates Wakker (1981), Theorem 4 and its corollary. The
+    counterexample was contributed during the Hexagon review and is not
+    claimed as novel.
+  authors:
+  - Lars Warren Ericson
+  license: Apache-2.0
+  responsible_maintainers:
+  - Lars Warren Ericson
+classification:
+  arxiv:
+  - math.LO
+  - math.PR
+  msc2020:
+  - '06E05'
+  - '60A05'
+  - '91B06'
+  - '68V20'
+status:
+  scope: >-
+    Complete for the single compared theorem in comparator.json, stated in
+    BachelorsInMeasurementTheoryComparator/Challenge.lean using Mathlib imports
+    only (definition_names: []) and proved in
+    BachelorsInMeasurementTheoryComparator/Solution.lean with zero sorry and
+    only propext, Quot.sound, and Classical.choice. Routine undergraduate
+    curriculum modules in the wider BachelorsInMeasurementTheory library
+    (calculus, real analysis, linear algebra, introductory set theory, and
+    Course21410.representation_on_B, which assumes rather than constructs its
+    positive preference-agreeing functional) are intentionally excluded from
+    the Palomar Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: Course21410.lex_counterexample_main
+    file: BachelorsInMeasurementTheory/Course21410/LexCounterexample.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+
+comparator_config: comparator.json
+
+fidelity:
+  notes: >-
+    The compared theorem is stated directly over Mathlib primitives in
+    BachelorsInMeasurementTheoryComparator/Challenge.lean (definition_names: [])
+    with no opaque placeholders. Course21410.lex_counterexample_main formalizes
+    the finite-cofinite lexicographic counterexample suggested during the
+    Hexagon review (not claimed as original): it proves that on an infinite
+    Boolean algebra, nontriviality, nonnegativity, and Scott's finite
+    cancellation axiom do not imply an exact finitely additive probability
+    measure, even though an almost-agreeing finitely additive probability
+    measure (lexP) exists as guaranteed by Wakker (1981), Theorem 4 and
+    Corollary. For Scott's Theorems 1.1 and 1.2, the library formalizes only
+    the necessity direction of a separation form, which differs from Scott's
+    statements (symmetric set, condition (1) or (3), and for 1.2 rational
+    vectors in a real space). The sufficiency directions are not proved in
+    Lean or in the English solution of 21-321. Scott's Theorem 1.3
+    characterizes realizability of a binary relation on a finite rational set
+    by conditions (5) and (6) and is not formalized; the equivalence over Q
+    between rational and natural-number weights is the clearing-fractions step
+    in the proof of Theorem 1.2.
+
+sources:
+  - title: Measurement Structures and Linear Inequalities
+    authors:
+    - Dana S. Scott
+    type: paper
+    location: Journal of Mathematical Psychology 1 (1964), 233-247
+    relationship: partially-formalizes
+    author_endorsement: not-contacted
+    note: >-
+      Primary source for Theorems 1.1-1.3 and condition 4B (finite
+      cancellation). The library formalizes the necessity direction of a
+      separation form of Theorems 1.1 and 1.2, and the clearing-fractions
+      equivalence used in the proof of Theorem 1.2. Theorem 1.3, on
+      realizability of a binary relation on a finite rational set, is not
+      formalized.
+  - title: Intuitive Probability on Finite Sets
+    authors:
+    - Charles H. Kraft
+    - John W. Pratt
+    - A. Seidenberg
+    type: paper
+    location: The Annals of Mathematical Statistics 30 (1959), 408-419
+    relationship: context-and-comparison
+    author_endorsement: not-contacted
+    note: >-
+      Background for finite cancellation. Course21321/Kraft.lean formalizes
+      the four difference vectors of their counterexample on five atoms, as
+      recorded by Conder and Slinko (2004).
+  - title: Agreeing Probability Measures for Comparative Probability Structures
+    authors:
+    - Peter Wakker
+    type: paper
+    location: The Annals of Statistics 9(3) (1981), 658-662
+    url: https://repub.eur.nl/pub/23261/AgreeingProbability_1981.pdf
+    relationship: context-and-comparison
+    author_endorsement: not-contacted
+    note: >-
+      Theorem 4 and Corollary characterize almost-agreeing finitely additive
+      probability measures under finite cancellation; Section 3 and Theorem 3
+      show exact (agreeing) representation can fail without tightness or an
+      atom. Course21410.lex_counterexample_main formalizes the finite-cofinite
+      lexicographic counterexample pointed out in the Hexagon review.
+  - title: Measures on Boolean Algebras
+    authors:
+    - J. L. Kelley
+    type: paper
+    location: Pacific Journal of Mathematics 9 (1959), 1165-1177
+    relationship: context-and-comparison
+    author_endorsement: not-contacted
+    note: >-
+      Discussed in English in Phase 6 for the obstruction between finite
+      additivity and countable additivity on infinite Boolean algebras.
+
+known_gaps:
+  - >-
+    The library formalizes the necessity direction of a separation form of
+    Scott's Theorems 1.1 and 1.2. That form uses two finite sets rather than
+    one finite symmetric set, omits condition (1) or (3), and, for Theorem
+    1.2, uses rational coefficients in a rational vector space. The
+    sufficiency directions are not proved in Lean or in the English solution
+    of 21-321.
+  - >-
+    Scott's Theorem 1.3 characterizes realizability of a binary relation on a
+    finite rational set by conditions (5) and (6) and is not formalized. The
+    equivalence over Q between rational and natural-number weights is the
+    clearing-fractions step in the proof of Theorem 1.2.
+  - >-
+    Course21410.representation_on_B assumes a positive preference-agreeing
+    functional on the Stone space rather than constructing it by Hahn-Banach.
+    Normalization of the restriction at the top element assumes that the
+    functional sends the constant function 1 to 1.
+
+limitations:
+  - >-
+    The compared theorem is the lexicographic counterexample. The necessity
+    directions, the clearing-fractions equivalence, and the
+    Kraft-Pratt-Seidenberg cancellation example remain in the library and are
+    not compared.
+  - >-
+    None of the cited paper authors participated in or endorsed this
+    formalization. Lean code and documentation were drafted with Gemini 3.7
+    Flash, Gemini 3.8 Flash, Cursor Agent, and Grok Bot under Lars Warren
+    Ericson's direction and review.

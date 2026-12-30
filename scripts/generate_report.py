@@ -244,15 +244,15 @@ FILE_BLURBS: dict[str, str] = {
     "BachelorsInMeasurementTheory/Course21292/Numerical.lean":
         "Numerical checks of the four calculations in the 21-292 example.",
     "BachelorsInMeasurementTheory/Course21321/Kraft.lean":
-        "Kraft difference vectors as a ScottPair with a cancellation witness.",
+        "Kraft--Pratt--Seidenberg difference vectors as a ScottPair with a cancellation witness.",
     "BachelorsInMeasurementTheory/Course21321/ScottPair.lean":
         "Scott pairs, separating functionals, and the cancellation-witness class.",
     "BachelorsInMeasurementTheory/Course21321/Theorem11.lean":
-        "Scott's Theorem 1.1: a separable pair satisfies real non-cancellation.",
+        "Necessity direction of a separation form of Scott's Theorem 1.1: a separable pair satisfies real non-cancellation.",
     "BachelorsInMeasurementTheory/Course21321/Theorem12.lean":
-        "Scott's Theorem 1.2: rational separability implies combinatorial non-cancellation.",
+        "Necessity direction of a separation form of Scott's Theorem 1.2: rational separability implies combinatorial non-cancellation.",
     "BachelorsInMeasurementTheory/Course21321/Theorem13.lean":
-        "Scott's Theorem 1.3 (one direction): rational non-cancellation implies real non-cancellation.",
+        "Clearing-fractions equivalence over Q between rational and combinatorial non-cancellation, as in the proof of Scott's Theorem 1.2.",
     "BachelorsInMeasurementTheory/Course21322/AtomIso.lean":
         "Canonical bijection between atoms and the Stone space of a finite algebra.",
     "BachelorsInMeasurementTheory/Course21322/Hom.lean":
@@ -293,6 +293,8 @@ FILE_BLURBS: dict[str, str] = {
         "Numerical example for the finite Boolean-algebra representation.",
     "BachelorsInMeasurementTheory/Course21410/Glue.lean":
         "Glue lemmas: inclusion-exclusion, monotonicity, and preference preservation.",
+    "BachelorsInMeasurementTheory/Course21410/LexCounterexample.lean":
+        "Finite-cofinite lexicographic counterexample to exact representation on an infinite Boolean algebra.",
     "BachelorsInMeasurementTheory/Course21410/Measure.lean":
         "Finitely additive probability measures on a finite space.",
     "BachelorsInMeasurementTheory/Course21640/Numerical.lean":

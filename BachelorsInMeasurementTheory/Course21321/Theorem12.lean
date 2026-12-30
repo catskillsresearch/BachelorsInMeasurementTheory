@@ -25,8 +25,10 @@ class CombinatorialNoCancellation (P : ScottPair ℚ V) : Prop where
 
 #check CombinatorialNoCancellation
 
-/-- Scott's Theorem 1.2: rational separability implies combinatorial
-non-cancellation. -/
+/-- Necessity direction of the separation form of Scott's Theorem 1.2: rational
+separability implies combinatorial non-cancellation. Scott's Theorem 1.2 itself
+concerns realizability of a subset of a finite, rational, symmetric set, with
+conditions (3) and (4); the sufficiency direction is not formalized. -/
 theorem CombinatorialNoCancellation.of_separable [DecidableEq V]
     {P : ScottPair ℚ V} [hsol : Separable P] :
     CombinatorialNoCancellation P where

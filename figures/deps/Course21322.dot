@@ -5,14 +5,8 @@ digraph Course21322 {
   edge [color="#334155", arrowsize=0.7];
 
   LAlgebraBigOperatorsFin [label="Algebra.BigOperators.Fin", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
-  LAlgebraBigOperatorsGroupFinsetBasic [label="Algebra.BigOperators.Group.Finset.Basic", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
-  LAlgebraBigOperatorsGroupFinsetDefs [label="Algebra.BigOperators.Group.Finset.Defs", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
   LBasicRealBasic [label="Basic.Real.Basic", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
-  LDataFinsetAttr [label="Data.Finset.Attr", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
-  LDataFinsetInsert [label="Data.Finset.Insert", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
-  LDataFintypeBasic [label="Data.Fintype.Basic", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
   LDataRatCastOrder [label="Data.Rat.Cast.Order", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
-  LOrderSetNotation [label="Order.SetNotation", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
   LTacticLemma [label="Tactic.Lemma", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
   LTacticNormNumAbs [label="Tactic.NormNum.Abs", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
   LTacticNormNumDivMod [label="Tactic.NormNum.DivMod", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
@@ -25,24 +19,17 @@ digraph Course21322 {
   MNumerical [label="Numerical", fillcolor="#dbeafe", color="#1d4ed8", fontcolor="#1e3a8a"];
   MStoneClopen [label="StoneClopen", fillcolor="#dbeafe", color="#1d4ed8", fontcolor="#1e3a8a"];
 
-  LTacticTypeStar -> MAtomIso;
-  LDataFinsetInsert -> MAtomIso;
-  LOrderSetNotation -> MAtomIso;
   MHom -> MAtomIso;
-  LDataFintypeBasic -> MHom;
-  LAlgebraBigOperatorsGroupFinsetBasic -> MHom;
-  LAlgebraBigOperatorsGroupFinsetDefs -> MMeasureCollapse;
+  LTacticTypeStar -> MHom;
   LBasicRealBasic -> MMeasureCollapse;
   MStoneClopen -> MMeasureCollapse;
+  LAlgebraBigOperatorsFin -> MNumerical;
+  LTacticNormNumDivMod -> MNumerical;
+  LTacticNormNumPow -> MNumerical;
+  LDataRatCastOrder -> MNumerical;
+  LTacticLemma -> MNumerical;
   LTacticNormNumAbs -> MNumerical;
   LTacticNormNumOfScientific -> MNumerical;
-  LTacticLemma -> MNumerical;
-  LAlgebraBigOperatorsFin -> MNumerical;
-  LTacticNormNumPow -> MNumerical;
-  LTacticNormNumDivMod -> MNumerical;
-  LDataRatCastOrder -> MNumerical;
   MMeasureCollapse -> MNumerical;
-  LTacticTypeStar -> MStoneClopen;
-  LDataFinsetAttr -> MStoneClopen;
   MHom -> MStoneClopen;
 }

@@ -8,7 +8,6 @@ digraph Course21651 {
   LAnalysisNormedGroupBasic [label="Analysis.Normed.Group.Basic", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
   LAnalysisRealSqrt [label="Analysis.Real.Sqrt", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
   LDataERealInv [label="Data.EReal.Inv", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
-  LOrderBooleanAlgebraBasic [label="Order.BooleanAlgebra.Basic", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
   LTacticContinuousFunctionalCalculus [label="Tactic.ContinuousFunctionalCalculus", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
   LTacticTypeStar [label="Tactic.TypeStar", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
   LTopologyConnectedTotallyDisconnected [label="Topology.Connected.TotallyDisconnected", fillcolor="#ffedd5", color="#c2410c", fontcolor="#7c2d12"];
@@ -21,21 +20,18 @@ digraph Course21651 {
   MStoneMap [label="StoneMap", fillcolor="#dbeafe", color="#1d4ed8", fontcolor="#1e3a8a"];
   MTwoAlgebra [label="TwoAlgebra", fillcolor="#dbeafe", color="#1d4ed8", fontcolor="#1e3a8a"];
 
-  LOrderBooleanAlgebraBasic -> MBooleanHom;
-  LTacticTypeStar -> MClosedEmbedding;
+  LTacticTypeStar -> MBooleanHom;
   LTopologySeparationHausdorff -> MClosedEmbedding;
   LTopologyConstructions -> MClosedEmbedding;
   MBooleanHom -> MClosedEmbedding;
-  LAlgebraOrderAlgebra -> MSeparation;
   LAnalysisNormedGroupBasic -> MSeparation;
-  LTacticTypeStar -> MSeparation;
-  LTopologyConnectedTotallyDisconnected -> MSeparation;
-  LTacticContinuousFunctionalCalculus -> MSeparation;
   LAnalysisRealSqrt -> MSeparation;
-  LTopologyNoetherianSpace -> MSeparation;
+  LTopologyConnectedTotallyDisconnected -> MSeparation;
   LDataERealInv -> MSeparation;
+  LTopologyNoetherianSpace -> MSeparation;
+  LTacticContinuousFunctionalCalculus -> MSeparation;
+  LAlgebraOrderAlgebra -> MSeparation;
   MBooleanHom -> MSeparation;
-  LTacticTypeStar -> MStoneMap;
   LTopologyConstructions -> MStoneMap;
   MBooleanHom -> MStoneMap;
   MStoneMap -> MTwoAlgebra;
