@@ -87,7 +87,7 @@ sources:
     - Dana S. Scott
     type: paper
     location: Journal of Mathematical Psychology 1 (1964), 233-247
-    relationship: partially-formalizes
+    relationship: adapts
     author_endorsement: not-contacted
     note: >-
       Primary source for Theorems 1.1-1.3 and condition 4B (finite
@@ -96,6 +96,8 @@ sources:
       equivalence used in the proof of Theorem 1.2. Theorem 1.3, on
       realizability of a binary relation on a finite rational set, is not
       formalized.
+      This is a partial formalization through adapted statements; the compared
+      theorem uses Scott's finite cancellation condition.
   - title: Intuitive Probability on Finite Sets
     authors:
     - Charles H. Kraft
@@ -103,19 +105,22 @@ sources:
     - A. Seidenberg
     type: paper
     location: The Annals of Mathematical Statistics 30 (1959), 408-419
-    relationship: context-and-comparison
+    relationship: formalizes
     author_endorsement: not-contacted
     note: >-
       Background for finite cancellation. Course21321/Kraft.lean formalizes
       the four difference vectors of their counterexample on five atoms, as
       recorded by Conder and Slinko (2004).
+      Only this cancellation example is formalized, in the wider library,
+      which proves that these difference vectors are not separable. It is not
+      part of the compared theorem.
   - title: Agreeing Probability Measures for Comparative Probability Structures
     authors:
     - Peter Wakker
     type: paper
     location: The Annals of Statistics 9(3) (1981), 658-662
     url: https://repub.eur.nl/pub/23261/AgreeingProbability_1981.pdf
-    relationship: context-and-comparison
+    relationship: adapts
     author_endorsement: not-contacted
     note: >-
       Theorem 4 and Corollary characterize almost-agreeing finitely additive
@@ -123,16 +128,29 @@ sources:
       show exact (agreeing) representation can fail without tightness or an
       atom. Course21410.lex_counterexample_main formalizes the finite-cofinite
       lexicographic counterexample pointed out in the Hexagon review.
+      The compared counterexample uses Wakker's distinction between agreeing
+      and almost-agreeing measures and a lexicographic refinement, as in
+      Wakker's Section 3, but on the finite-cofinite algebra rather than
+      Wakker's algebra of intervals. Wakker's general theorems are not
+      formalized here.
   - title: Measures on Boolean Algebras
     authors:
     - J. L. Kelley
     type: paper
     location: Pacific Journal of Mathematics 9 (1959), 1165-1177
-    relationship: context-and-comparison
+    relationship: background
     author_endorsement: not-contacted
     note: >-
       Discussed in English in Phase 6 for the obstruction between finite
       additivity and countable additivity on infinite Boolean algebras.
+  - title: Finite-cofinite lexicographic counterexample from the Hexagon review
+    type: other
+    location: courses/21-410-21-599.md in this repository
+    relationship: formalizes
+    note: >-
+      The counterexample was pointed out during the Hexagon review. The
+      compared theorem Course21410.lex_counterexample_main formalizes it.
+      No claim of novelty is made for this counterexample.
 
 known_gaps:
   - >-
@@ -152,6 +170,43 @@ known_gaps:
     functional on the Stone space rather than constructing it by Hahn-Banach.
     Normalization of the restriction at the top element assumes that the
     functional sends the constant function 1 to 1.
+
+automation:
+  methods:
+    - method: other
+      models:
+        - Gemini 3.7 Flash
+        - Gemini 3.8 Flash
+      tool_setup: Prompted generation of English proofs and Lean formalizations.
+      role: Drafting Lean code and course documentation. Several course notes begin with a response attributed to one of these models.
+    - method: agent
+      models:
+        - Cursor Agent
+      framework: Cursor Agent
+      role: Drafting Lean code and documentation. Git history does not record the underlying model.
+    - method: agent
+      models:
+        - Grok Bot
+      framework: Grok Bot
+      role: Drafting and revising Lean code and documentation, including the Palomar package.
+    - method: manual
+      models: []
+      role: Lars Warren Ericson directed and reviewed the work.
+  notes: >-
+    Lean code and documentation were drafted with Gemini 3.7 Flash,
+    Gemini 3.8 Flash, Cursor Agent, and Grok Bot under Lars Warren Ericson's
+    direction and review.
+
+review:
+  status: self-assessed
+  reviewers:
+    - Lars Warren Ericson
+  notes: >-
+    Lars Warren Ericson reviewed the work; this was not an independent
+    external review. The Hexagon review suggested the lexicographic
+    counterexample. None of the cited paper authors participated in or
+    endorsed this formalization. The compared theorem is checked by the
+    Lean kernel.
 
 limitations:
   - >-
