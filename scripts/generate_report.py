@@ -244,7 +244,7 @@ FILE_BLURBS: dict[str, str] = {
     "BachelorsInMeasurementTheory/Course21292/Numerical.lean":
         "Numerical checks of the four calculations in the 21-292 example.",
     "BachelorsInMeasurementTheory/Course21321/Kraft.lean":
-        "Four vectors in five coordinates forming a ScottPair with a cancellation witness.",
+        "Kraft--Pratt--Seidenberg difference vectors as a ScottPair with a cancellation witness.",
     "BachelorsInMeasurementTheory/Course21321/ScottPair.lean":
         "Scott pairs, separating functionals, and the cancellation-witness class.",
     "BachelorsInMeasurementTheory/Course21321/Theorem11.lean":

@@ -22,21 +22,19 @@ namespace Course21321
 
 noncomputable section
 
-/-- Four vectors in `ℝ⁵` with unit-weight sum zero, used as a cancellation
-witness. They are not the difference vectors of the Kraft–Pratt–Seidenberg
-(1959) example: `y4` has a coordinate `-2`, and the four published vectors
-`(1,-1,1,-1,-1)`, `(-1,1,0,1,-1)`, `(0,1,-1,-1,1)`, `(0,-1,0,1,1)` are
-different. -/
-def y1 : Fin 5 → ℝ := ![-1, -1, 1, 1, 0]
+/-- Difference vector `1_{{1,3}} - 1_{{2,4,5}}` of the comparison
+`{2,4,5} ≺ {1,3}` in the Kraft–Pratt–Seidenberg example, as recorded by
+Conder and Slinko (2004). -/
+def y1 : Fin 5 → ℝ := ![1, -1, 1, -1, -1]
 
 #check y1
-def y2 : Fin 5 → ℝ := ![-1, 1, -1, 0, 1]
+def y2 : Fin 5 → ℝ := ![-1, 1, 0, 1, -1]
 
 #check y2
-def y3 : Fin 5 → ℝ := ![1, -1, -1, 1, 0]
+def y3 : Fin 5 → ℝ := ![0, 1, -1, -1, 1]
 
 #check y3
-def y4 : Fin 5 → ℝ := ![1, 1, 1, -2, -1]
+def y4 : Fin 5 → ℝ := ![0, -1, 0, 1, 1]
 
 #check y4
 
@@ -62,7 +60,8 @@ lemma kraftY_sum : ∑ y ∈ KraftPair.Y, y = y1 + y2 + y3 + y4 := by
 
 #check kraftY_sum
 
-/-- Unit weights on the four Kraft vectors are a `CancellationWitness`. -/
+/-- Unit weights on the four Kraft–Pratt–Seidenberg difference vectors
+are a `CancellationWitness`. -/
 instance : CancellationWitness KraftPair where
   c := fun _ => 0
   d := fun _ => 1
