@@ -2,11 +2,7 @@
   "challenge_module": "BachelorsInMeasurementTheoryComparator.Challenge",
   "solution_module": "BachelorsInMeasurementTheoryComparator.Solution",
   "theorem_names": [
-    "Course21410.lex_counterexample_main",
-    "BachelorsInMeasurementTheoryComparator.scott11_necessity",
-    "BachelorsInMeasurementTheoryComparator.scott12_necessity",
-    "BachelorsInMeasurementTheoryComparator.scott13_equiv",
-    "BachelorsInMeasurementTheoryComparator.kraft_pratt_seidenberg_not_separable"
+    "Course21410.lex_counterexample_main"
   ],
   "definition_names": [],
   "permitted_axioms": [

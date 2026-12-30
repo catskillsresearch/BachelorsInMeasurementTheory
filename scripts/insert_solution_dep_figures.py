@@ -375,8 +375,17 @@ def figure_block(course: str, stem: str) -> str:
 
 
 def insert_figure(text: str, block: str) -> str:
-    """Place the dep figure under ``## Solution`` when present, else after the H1."""
-    text = MARKER_RE.sub("", text)
+    """Place the dep figure under ``## Solution`` when present, else after the H1.
+
+    When the figure is already present, replace only the marked block so the
+    surrounding blank lines are left unchanged.
+    """
+    existing = MARKER_RE.search(text)
+    if existing:
+        matched = existing.group(0)
+        lead = "\n" if matched.startswith("\n") else ""
+        trail = "\n" if matched.endswith("\n") and not block.endswith("\n") else ""
+        return text[:existing.start()] + lead + block + trail + text[existing.end():]
     m = re.search(r"^## Solution\s*$", text, re.MULTILINE)
     if m:
         insert_at = m.end()

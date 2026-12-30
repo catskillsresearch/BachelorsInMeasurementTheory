@@ -1,16 +1,11 @@
 module
 
 public import Mathlib.Basic.Real.Basic
-public import Mathlib.Algebra.Order.Ring.Defs
-public import Mathlib.Algebra.Order.Ring.Rat
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
-public import Mathlib.Algebra.Module.LinearMap.Defs
-public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Order.BooleanAlgebra.Basic
 public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
-public import Mathlib.Data.Fin.VecNotation
 
 @[expose] public section
 
@@ -158,49 +153,3 @@ theorem lex_counterexample_main :
   sorry
 
 end Course21410
-
-namespace BachelorsInMeasurementTheoryComparator
-
-/-- Scott's Theorem 1.1 (necessity): a linearly separable finite pair `(X, Y)`
-    in a real vector space satisfies real non-cancellation. -/
-theorem scott11_necessity {V : Type*} [AddCommGroup V] [Module ℝ V] [DecidableEq V]
-    (X Y : Finset V)
-    (hsep : ∃ f : V →ₗ[ℝ] ℝ, (∀ x ∈ X, 0 ≤ f x) ∧ (∀ y ∈ Y, 0 < f y)) :
-    ∀ (c d : V → ℝ),
-      (∀ x ∈ X, 0 ≤ c x) → (∀ y ∈ Y, 0 ≤ d y) → (0 < ∑ y ∈ Y, d y) →
-      (∑ x ∈ X, c x • x) + (∑ y ∈ Y, d y • y) ≠ 0 := by
-  sorry
-
-/-- Scott's Theorem 1.2 (necessity): a rationally separable finite pair
-    `(X, Y)` in a `ℚ`-vector space satisfies combinatorial finite
-    cancellation. -/
-theorem scott12_necessity {V : Type*} [AddCommGroup V] [Module ℚ V] [DecidableEq V]
-    (X Y : Finset V)
-    (hsep : ∃ f : V →ₗ[ℚ] ℚ, (∀ x ∈ X, 0 ≤ f x) ∧ (∀ y ∈ Y, 0 < f y)) :
-    ∀ (n m : V → ℕ), (0 < ∑ y ∈ Y, m y) →
-      (∑ x ∈ X, (n x : ℚ) • x) + (∑ y ∈ Y, (m y : ℚ) • y) ≠ 0 := by
-  sorry
-
-/-- Scott's Theorem 1.3 (full equivalence over `ℚ`): rational
-    non-cancellation holds if and only if combinatorial finite cancellation
-    holds. -/
-theorem scott13_equiv {V : Type*} [AddCommGroup V] [Module ℚ V] (X Y : Finset V) :
-    (∀ (c d : V → ℚ),
-      (∀ x ∈ X, 0 ≤ c x) → (∀ y ∈ Y, 0 ≤ d y) → (0 < ∑ y ∈ Y, d y) →
-      (∑ x ∈ X, c x • x) + (∑ y ∈ Y, d y • y) ≠ 0) ↔
-    (∀ (n m : V → ℕ), (0 < ∑ y ∈ Y, m y) →
-      (∑ x ∈ X, (n x : ℚ) • x) + (∑ y ∈ Y, (m y : ℚ) • y) ≠ 0) := by
-  sorry
-
-/-- Kraft–Pratt–Seidenberg 5-atom non-separability counterexample: no linear
-    functional on `ℝ⁵` is strictly positive on all four Kraft–Pratt–Seidenberg
-    difference vectors. -/
-theorem kraft_pratt_seidenberg_not_separable :
-    ¬ ∃ f : (Fin 5 → ℝ) →ₗ[ℝ] ℝ,
-      0 < f ![-1, -1, 1, 1, 0] ∧
-      0 < f ![-1, 1, -1, 0, 1] ∧
-      0 < f ![1, -1, -1, 1, 0] ∧
-      0 < f ![1, 1, 1, -2, -1] := by
-  sorry
-
-end BachelorsInMeasurementTheoryComparator

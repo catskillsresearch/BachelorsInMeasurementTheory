@@ -244,15 +244,15 @@ FILE_BLURBS: dict[str, str] = {
     "BachelorsInMeasurementTheory/Course21292/Numerical.lean":
         "Numerical checks of the four calculations in the 21-292 example.",
     "BachelorsInMeasurementTheory/Course21321/Kraft.lean":
-        "Kraft difference vectors as a ScottPair with a cancellation witness.",
+        "Four vectors in five coordinates forming a ScottPair with a cancellation witness.",
     "BachelorsInMeasurementTheory/Course21321/ScottPair.lean":
         "Scott pairs, separating functionals, and the cancellation-witness class.",
     "BachelorsInMeasurementTheory/Course21321/Theorem11.lean":
-        "Scott's Theorem 1.1: a separable pair satisfies real non-cancellation.",
+        "Necessity direction of a separation form of Scott's Theorem 1.1: a separable pair satisfies real non-cancellation.",
     "BachelorsInMeasurementTheory/Course21321/Theorem12.lean":
-        "Scott's Theorem 1.2: rational separability implies combinatorial non-cancellation.",
+        "Necessity direction of a separation form of Scott's Theorem 1.2: rational separability implies combinatorial non-cancellation.",
     "BachelorsInMeasurementTheory/Course21321/Theorem13.lean":
-        "Scott's Theorem 1.3 (full equivalence over Q): rational non-cancellation iff combinatorial finite cancellation.",
+        "Clearing-fractions equivalence over Q between rational and combinatorial non-cancellation, as in the proof of Scott's Theorem 1.2.",
     "BachelorsInMeasurementTheory/Course21322/AtomIso.lean":
         "Canonical bijection between atoms and the Stone space of a finite algebra.",
     "BachelorsInMeasurementTheory/Course21322/Hom.lean":

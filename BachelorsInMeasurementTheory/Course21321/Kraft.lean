@@ -22,8 +22,11 @@ namespace Course21321
 
 noncomputable section
 
-/-- Kraft–Pratt–Seidenberg difference vectors in `ℝ⁵`. These are data, not a
-new class: they assemble into a particular `ScottPair` below. -/
+/-- Four vectors in `ℝ⁵` with unit-weight sum zero, used as a cancellation
+witness. They are not the difference vectors of the Kraft–Pratt–Seidenberg
+(1959) example: `y4` has a coordinate `-2`, and the four published vectors
+`(1,-1,1,-1,-1)`, `(-1,1,0,1,-1)`, `(0,1,-1,-1,1)`, `(0,-1,0,1,1)` are
+different. -/
 def y1 : Fin 5 → ℝ := ![-1, -1, 1, 1, 0]
 
 #check y1

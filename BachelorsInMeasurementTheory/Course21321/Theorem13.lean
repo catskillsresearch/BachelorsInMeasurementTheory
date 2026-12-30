@@ -18,8 +18,11 @@ namespace Course21321
 
 variable {V : Type*} [AddCommGroup V] [Module ℚ V]
 
-/-- Scott's Theorem 1.3 (forward direction): rational non-cancellation implies
-the combinatorial finite-cancellation axiom. -/
+/-- Clearing-fractions step used in the proof of Scott's Theorem 1.2, forward
+direction: rational non-cancellation implies the combinatorial
+finite-cancellation axiom. This is not Scott's Theorem 1.3, which characterizes
+realizability of a binary relation on a finite rational set by conditions (5)
+and (6) and is not formalized here. -/
 theorem CombinatorialNoCancellation.of_noCancellation {P : ScottPair ℚ V}
     [hrat : NoCancellation P] : CombinatorialNoCancellation P where
   no_cancel n m hm_pos hsum := by
@@ -51,9 +54,9 @@ private lemma rat_mul_nat_of_dvd {q : ℚ} (hq : 0 ≤ q) {D : ℕ} (hdvd : q.de
           field_simp [hden_ne]
     _ = (D : ℚ) * q := by rw [hcast, ← hq_eq]
 
-/-- Scott's Theorem 1.3 (converse direction): the combinatorial
-finite-cancellation axiom implies rational non-cancellation by clearing
-denominators. -/
+/-- Clearing-fractions step used in the proof of Scott's Theorem 1.2, converse
+direction: the combinatorial finite-cancellation axiom implies rational
+non-cancellation by clearing denominators. -/
 theorem NoCancellation.of_combinatorial {P : ScottPair ℚ V}
     [hcomb : CombinatorialNoCancellation P] : NoCancellation P where
   no_cancel c d hc hd hd_pos hsum := by
@@ -97,8 +100,9 @@ theorem NoCancellation.of_combinatorial {P : ScottPair ℚ V}
 
 #check NoCancellation.of_combinatorial
 
-/-- Scott's Theorem 1.3 (full equivalence over `ℚ`): rational non-cancellation
-holds if and only if combinatorial finite cancellation holds. -/
+/-- Equivalence over `ℚ` of rational non-cancellation and combinatorial finite
+cancellation, the clearing-fractions step in the proof of Scott's Theorem 1.2.
+Scott's Theorem 1.3 is a different statement and is not formalized here. -/
 theorem noCancellation_iff_combinatorial (P : ScottPair ℚ V) :
     NoCancellation P ↔ CombinatorialNoCancellation P :=
   ⟨fun h => @CombinatorialNoCancellation.of_noCancellation V _ _ P h,

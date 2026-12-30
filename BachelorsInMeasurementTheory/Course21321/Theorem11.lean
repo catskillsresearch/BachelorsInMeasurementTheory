@@ -16,7 +16,11 @@ namespace Course21321
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
-/-- Scott's Theorem 1.1: a separable pair satisfies real non-cancellation. -/
+/-- Necessity direction of the separation form of Scott's Theorem 1.1: a
+separable pair satisfies real non-cancellation. Scott's Theorem 1.1 itself
+concerns realizability of a subset of a finite symmetric set in a
+finite-dimensional real space, with conditions (1) and (2); the sufficiency
+direction is not formalized. -/
 theorem NoCancellation.of_separable [DecidableEq V] {P : ScottPair ℝ V}
     [hsol : Separable P] : NoCancellation P where
   no_cancel c d hc hd hd_pos hsum := by
