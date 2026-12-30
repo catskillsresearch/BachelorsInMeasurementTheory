@@ -360,6 +360,35 @@ def describe_lean(rel: str) -> str:
     return Path(rel).stem
 
 
+
+def _outside_fences(text: str, transform) -> str:
+    """Apply ``transform`` to prose only, leaving fenced Lean listings verbatim."""
+    out: list[str] = []
+    buf: list[str] = []
+    in_fence = False
+
+    def flush() -> None:
+        if buf:
+            out.append(transform("".join(buf)))
+            buf.clear()
+
+    for line in text.splitlines(keepends=True):
+        if line.lstrip().startswith("```"):
+            if in_fence:
+                out.append(line)
+                in_fence = False
+            else:
+                flush()
+                out.append(line)
+                in_fence = True
+        elif in_fence:
+            out.append(line)
+        else:
+            buf.append(line)
+    flush()
+    return "".join(out)
+
+
 def demote_headings(text: str, n: int = 2) -> str:
     def repl(match: re.Match[str]) -> str:
         hashes = match.group(1)
@@ -367,7 +396,10 @@ def demote_headings(text: str, n: int = 2) -> str:
         level = min(len(hashes) + n, 6)
         return "#" * level + rest
 
-    return re.sub(r"^(#{1,6})([ \t].*)$", repl, text, flags=re.MULTILINE)
+    return _outside_fences(
+        text,
+        lambda chunk: re.sub(r"^(#{1,6})([ \t].*)$", repl, chunk, flags=re.MULTILINE),
+    )
 
 
 GEMINI_LINE = re.compile(r"^\*\*Gemini[^*]*\*\*\.?[^\n]*$", re.MULTILINE)
@@ -406,7 +438,10 @@ def rewrite_lean_links(text: str, base: Path) -> str:
 
 
 def ensure_blank_before_headings(text: str) -> str:
-    return re.sub(r"(?<!\n)\n(#{1,6}[ \t])", r"\n\n\1", text)
+    return _outside_fences(
+        text,
+        lambda chunk: re.sub(r"(?<!\n)\n(#{1,6}[ \t])", r"\n\n\1", chunk),
+    )
 
 
 def flatten_deep_headings(text: str) -> str:
@@ -416,13 +451,19 @@ def flatten_deep_headings(text: str) -> str:
 
 
 def strip_horizontal_rules(text: str) -> str:
-    return re.sub(r"^---\s*$", "", text, flags=re.MULTILINE)
+    return _outside_fences(
+        text,
+        lambda chunk: re.sub(r"^---\s*$", "", chunk, flags=re.MULTILINE),
+    )
 
 
 def strip_part_letters(text: str) -> str:
     """Drop leading (a)/(b)/(c) from headings; the PDF numbers those levels
     as 3.1.2.a, so the letter in the title is redundant."""
-    return re.sub(r"^(#{1,6}[ \t]+)\([a-z]\)[ \t]+", r"\1", text, flags=re.MULTILINE)
+    return _outside_fences(
+        text,
+        lambda chunk: re.sub(r"^(#{1,6}[ \t]+)\([a-z]\)[ \t]+", r"\1", chunk, flags=re.MULTILINE),
+    )
 
 
 def prepare_course(text: str, course_path: Path) -> str:

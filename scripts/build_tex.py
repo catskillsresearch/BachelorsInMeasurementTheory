@@ -20,7 +20,7 @@ from xml.etree import ElementTree as ET
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))
-from lean_listing_sanitize import chunk_line_ranges, sanitize_lean_listing
+from lean_listing_sanitize import chunk_line_ranges
 
 SRC = ROOT / "report-expanded.md"
 OUT = ROOT / "BachelorsInMeasurementTheory.tex"
@@ -211,11 +211,42 @@ DEP_IMAGE_RE = re.compile(
 )
 
 
+
+def _outside_fences(text: str, transform) -> str:
+    """Apply ``transform`` to prose only, leaving fenced Lean listings verbatim."""
+    out: list[str] = []
+    buf: list[str] = []
+    in_fence = False
+
+    def flush() -> None:
+        if buf:
+            out.append(transform("".join(buf)))
+            buf.clear()
+
+    for line in text.splitlines(keepends=True):
+        if line.lstrip().startswith("```"):
+            if in_fence:
+                out.append(line)
+                in_fence = False
+            else:
+                flush()
+                out.append(line)
+                in_fence = True
+        elif in_fence:
+            out.append(line)
+        else:
+            buf.append(line)
+    flush()
+    return "".join(out)
+
+
 def github_math_to_tex(text: str) -> str:
-    text = GITHUB_INLINE_MATH.sub(r"$\1$", text)
+    text = _outside_fences(text, lambda chunk: GITHUB_INLINE_MATH.sub(r"$\1$", chunk))
     # Pandoc treats \[...\] as an escaped [span], not display math.
-    text = re.sub(r"\\\[(.*?)\\\]", r"$$\1$$", text, flags=re.DOTALL)
-    return text
+    return _outside_fences(
+        text,
+        lambda chunk: re.sub(r"\\\[(.*?)\\\]", r"$$\1$$", chunk, flags=re.DOTALL),
+    )
 
 
 def repair_math_delimiters(text: str) -> str:
@@ -306,7 +337,7 @@ def strip_html_comments(text: str) -> str:
 
 
 def strip_manual_section_numbers(text: str) -> str:
-    return MANUAL_SECTION_NUM.sub(r"\1 ", text)
+    return _outside_fences(text, lambda chunk: MANUAL_SECTION_NUM.sub(r"\1 ", chunk))
 
 
 def drop_title_block(text: str) -> str:
@@ -326,7 +357,9 @@ def extract_abstract(text: str) -> tuple[str, str]:
 
 def write_listing(code: str, listing_name: str) -> tuple[str, int]:
     LISTINGS_DIR.mkdir(parents=True, exist_ok=True)
-    source = sanitize_lean_listing(code.rstrip("\n"))
+    # Keep every character of the Lean source verbatim, Unicode included.
+    # pdfLaTeX renders non-ASCII glyphs through the leanbox literate table.
+    source = code.rstrip("\n")
     listing_path = LISTINGS_DIR / listing_name
     listing_path.write_text(source + "\n", encoding="utf-8")
     return listing_path.relative_to(ROOT).as_posix(), (len(source.splitlines()) if source else 0)
