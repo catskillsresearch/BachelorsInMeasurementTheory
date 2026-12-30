@@ -1,7 +1,11 @@
 name = "BachelorsInMeasurementTheory"
 version = "0.1.0"
 keywords = ["measurement-theory", "scott-1964", "lean4"]
-defaultTargets = ["BachelorsInMeasurementTheory"]
+defaultTargets = [
+  "BachelorsInMeasurementTheory",
+  "BachelorsInMeasurementTheoryChallenge",
+  "BachelorsInMeasurementTheorySolution",
+]
 
 moreLeanArgs = [
   "-Dbackward.privateInPublic=true",
@@ -20,3 +24,11 @@ rev = "v4.36.0-rc2"
 [[lean_lib]]
 name = "BachelorsInMeasurementTheory"
 globs = ["BachelorsInMeasurementTheory", "BachelorsInMeasurementTheory.+", "BachelorsInMeasurementTheory.+.+"]
+
+[[lean_lib]]
+name = "BachelorsInMeasurementTheoryChallenge"
+roots = ["BachelorsInMeasurementTheoryComparator.Challenge"]
+
+[[lean_lib]]
+name = "BachelorsInMeasurementTheorySolution"
+roots = ["BachelorsInMeasurementTheoryComparator.Solution"]
